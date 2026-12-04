@@ -3112,8 +3112,9 @@ quel)</td>
 </tr>
 </tbody>
 </table>
-<p>Le détail du démarrage de l'image est dans la documentation des
-images Docker (section <code>entrypoint_tomcat.sh</code>).</p>
+<p>Le détail du démarrage de l'image est dans la documentation Docker
+DigDash (section <code>entrypoint_tomcat.sh</code>), publiée sur <a
+href="https://digdash-dev.github.io/digdash-helm-docs/">https://digdash-dev.github.io/digdash-helm-docs/</a>.</p>
 <hr />
 <h1 id="logs-et-diagnostic">Logs et diagnostic</h1>
 <h2 id="init-containers-sidecars">Init containers (sidecars)</h2>
@@ -3225,9 +3226,9 @@ un accès externe nécessite une règle d'exposition dédiée créée à part
 en continu : le désactiver après usage.</p>
 <hr />
 <h1 id="images-docker">Images Docker</h1>
-<p>Le contenu des images, leur construction et leur démarrage sont
-détaillés dans
-<code>docker/Technical Documentation Digdash Docker Images_FR_V1.12.1.md</code>.</p>
+<p>Le contenu des images et leur démarrage sont détaillés dans la
+documentation Docker DigDash, publiée sur <a
+href="https://digdash-dev.github.io/digdash-helm-docs/">https://digdash-dev.github.io/digdash-helm-docs/</a>.</p>
 <h2 id="digdash-tomcat">digdash-tomcat</h2>
 <table>
 <thead>
@@ -3247,13 +3248,9 @@ paramétrables au build)</td>
 <td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>tomcat</code></td>
 </tr>
 <tr>
-<td>Build script</td>
-<td><code>docker/<wbr>digdash-<wbr>tomcat/<wbr>build.<wbr>sh</code></td>
-</tr>
-<tr>
 <td>Version</td>
-<td>Définie par <code>DIGDASH_<wbr>VERSION</code> dans
-<code>.<wbr>env</code></td>
+<td>Version de DigDash, portée par le tag (<code>image.<wbr>tag</code>,
+voir « Tags publiés » dans la documentation Docker)</td>
 </tr>
 </tbody>
 </table>
@@ -3344,10 +3341,6 @@ href="#saml2">SAML2</a> et <a href="#oidc">OIDC</a></li>
 <td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>opendj</code></td>
 </tr>
 <tr>
-<td>Build script</td>
-<td><code>docker/<wbr>digdash-<wbr>opendj/<wbr>build.<wbr>sh</code></td>
-</tr>
-<tr>
 <td>Version</td>
 <td><code>5.<wbr>1.<wbr>2</code></td>
 </tr>
@@ -3373,10 +3366,6 @@ démarrage.</p>
 <tr>
 <td>Registry</td>
 <td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>mariadb</code></td>
-</tr>
-<tr>
-<td>Build script</td>
-<td><code>docker/<wbr>digdash-<wbr>mariadb/<wbr>build.<wbr>sh</code></td>
 </tr>
 <tr>
 <td>Tag du chart</td>
@@ -3405,10 +3394,6 @@ premier démarrage par le mécanisme
 <tr>
 <td>Registry</td>
 <td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>postgresql</code></td>
-</tr>
-<tr>
-<td>Build script</td>
-<td><code>docker/<wbr>digdash-<wbr>postgres/<wbr>build.<wbr>sh</code></td>
 </tr>
 <tr>
 <td>Tag du chart</td>

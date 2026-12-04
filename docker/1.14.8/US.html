@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DigDash Docker</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+  :root {
+      --doc-title: "DigDash Docker";
+      --doc-classification: "Public";
+      --doc-version: "v1.14.8";
+  }
+  </style>
+</head>
+<body>
+<section class="cover">
+<img src="../assets/logo-white.png" alt="DigDash">
+<div class="cover-title">DigDash Docker</div>
+<div class="cover-meta">Classification : Public<br>v1.14.8</div>
+</section>
+<header id="title-block-header">
+<h1 class="title">DigDash Docker</h1>
+</header>
+<!-- classification: Public -->
+
+<p>DigDash Docker</p>
+<p>Technical documentation of the Docker images used by the
+<code>digdash</code> Helm chart (1.14.8). Deployment, Helm values and
+operations are described in the chart documentation, published along
+with this one at <a
+href="https://digdash-dev.github.io/digdash-helm-docs/">https://digdash-dev.github.io/digdash-helm-docs/</a>;
+this document details the image contents and how they behave at
+startup.</p>
+<h1 id="table-of-contents">Table of Contents</h1>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#digdash-tomcat">digdash-tomcat</a>
+<ul>
+<li><a href="#image-contents">Image Contents</a></li>
+<li><a href="#directory-structure">Directory Structure</a></li>
+<li><a href="#startup-entrypoint_tomcatsh">Startup
+(<code>entrypoint_tomcat.sh</code>)</a></li>
+<li><a href="#environment-variables">Environment Variables</a></li>
+<li><a href="#persistent-customization-appdataperm">Persistent
+Customization (<code>appdata/perm</code>)</a></li>
+<li><a href="#adding-a-jdbc-driver">Adding a JDBC Driver</a></li>
+<li><a href="#tomcat-and-jvm">Tomcat and JVM</a></li>
+<li><a href="#pdfppt-export-headless-chrome">PDF/PPT Export (Headless
+Chrome)</a></li>
+<li><a href="#logs">Logs</a></li>
+<li><a href="#published-tags">Published Tags</a></li>
+</ul></li>
+<li><a href="#digdash-opendj">digdash-opendj</a></li>
+<li><a href="#digdash-postgresql">digdash-postgresql</a></li>
+<li><a href="#digdash-mariadb">digdash-mariadb</a></li>
+<li><a href="#removed-emudhra-certificate-authorities">Removed eMudhra
+Certificate Authorities</a></li>
+<li><a href="#image-updates">Image Updates</a></li>
+<li><a href="#running-outside-kubernetes-local-test">Running Outside
+Kubernetes (Local Test)</a></li>
+</ul>
+<hr />
+<h1 id="overview">Overview</h1>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Base</th>
+<th>User</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>digdash-<wbr>tomcat</code></td>
+<td><code>tomcat:<wbr>10-<wbr>jdk17-<wbr>temurin</code></td>
+<td><code>1000:<wbr>1000</code></td>
+<td>DigDash Enterprise application</td>
+</tr>
+<tr>
+<td><code>digdash-<wbr>opendj</code></td>
+<td><code>openidentityplatform/<wbr>opendj:<wbr>5.<wbr>1.<wbr>2</code></td>
+<td><code>1001</code></td>
+<td>LDAP directory (users, roles)</td>
+</tr>
+<tr>
+<td><code>digdash-<wbr>postgresql</code></td>
+<td><code>bitnami/<wbr>postgresql:<wbr>latest</code> (tag
+<code>18.<wbr>4.<wbr>0</code>)</td>
+<td><code>1000:<wbr>1000</code></td>
+<td>Sidecar PostgreSQL database
+(<code>database.<wbr>type:<wbr> postgres</code>)</td>
+</tr>
+<tr>
+<td><code>digdash-<wbr>mariadb</code></td>
+<td><code>bitnami/<wbr>mariadb:<wbr>latest</code> (tag
+<code>12.<wbr>2.<wbr>2</code>)</td>
+<td><code>1000:<wbr>1000</code></td>
+<td>Sidecar MariaDB database
+(<code>database.<wbr>type:<wbr> mariadb</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>All images are published to
+<code>registry.digdash.com/bi/&lt;image&gt;</code> and built for
+<code>linux/amd64</code>.</p>
+<blockquote>
+<p>The UID/GID <code>1000</code> of the application images must match
+the Helm chart's <code>fsGroup</code> so that persistent volumes are
+writable.</p>
+</blockquote>
+<hr />
+<h1 id="digdash-tomcat">digdash-tomcat</h1>
+<h2 id="image-contents">Image Contents</h2>
+<p>The image embeds an official Tomcat (default webapps removed) and the
+DigDash Enterprise distribution of its version (official zip), from
+which it takes:</p>
+<table>
+<thead>
+<tr>
+<th>Item extracted from the zip</th>
+<th>Destination in the image</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apache-<wbr>tomcat/<wbr>webapps/<wbr>*.<wbr>war</code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>webapps/<wbr>default/<wbr>&lt;webapp&gt;/<wbr></code>
+(unpacked)</td>
+</tr>
+<tr>
+<td><code>add-<wbr>ons/<wbr>agent/<wbr>digdash_<wbr>agent.<wbr>war</code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>webapps/<wbr>default/<wbr>digdash_<wbr>agent/<wbr></code>
+(if present)</td>
+</tr>
+<tr>
+<td><code>add-<wbr>ons/<wbr>valve_<wbr>saml2/<wbr>…</code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>init/<wbr>add-<wbr>ons/<wbr>valve_<wbr>saml2/<wbr>{lib,<wbr>webapps}/<wbr></code></td>
+</tr>
+<tr>
+<td><code>add-<wbr>ons/<wbr>valve_<wbr>openidconnect/<wbr>…</code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>init/<wbr>add-<wbr>ons/<wbr>valve_<wbr>openidconnect/<wbr>{lib,<wbr>webapps}/<wbr></code></td>
+</tr>
+<tr>
+<td><code>add-<wbr>ons/<wbr>tools/<wbr>lib/<wbr>*</code>,
+<code>add-<wbr>ons/<wbr>tools/<wbr>backuptools/<wbr>*</code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>init/<wbr>add-<wbr>ons/<wbr>tools/<wbr>…</code>
+(backuptools, importtools)</td>
+</tr>
+</tbody>
+</table>
+<p>Add-ons missing from the zip are ignored. If
+<code>backuptools.jar</code> is missing, the build prints a warning: the
+environment backup (the chart's <code>backupTool</code>) will be
+unavailable.</p>
+<p>Files added by the image:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Destination</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>etc/<wbr>digdash/<wbr></code></td>
+<td><code>/<wbr>etc/<wbr>digdash/<wbr></code></td>
+<td><code>digdash.<wbr>properties</code> and Log4j2 configurations
+(<code>$VAR</code> templates)</td>
+</tr>
+<tr>
+<td><code>Enterprise Server/<wbr>ddenterpriseapi/<wbr>config/<wbr></code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>init/<wbr>Enterprise Server/<wbr>…</code></td>
+<td>Initial <code>serversettings.<wbr>xml</code>,
+<code>system.<wbr>xml</code></td>
+</tr>
+<tr>
+<td><code>ROOT/<wbr>index.<wbr>jsp</code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>init/<wbr>ROOT/<wbr></code></td>
+<td>Root page: redirect to <code>adminconsole/<wbr></code></td>
+</tr>
+<tr>
+<td><code>tomcat-<wbr>conf/<wbr></code></td>
+<td><code>/<wbr>usr/<wbr>local/<wbr>tomcat/<wbr>conf/<wbr></code></td>
+<td><code>server.<wbr>xml</code>, <code>context.<wbr>xml</code></td>
+</tr>
+<tr>
+<td><code>tomcat-<wbr>lib/<wbr>log4j2.<wbr>properties</code></td>
+<td><code>/<wbr>usr/<wbr>local/<wbr>tomcat/<wbr>lib/<wbr></code></td>
+<td>Log4j2 for the OpenID Connect valve</td>
+</tr>
+<tr>
+<td><code>entrypoint_<wbr>tomcat.<wbr>sh</code></td>
+<td><code>/<wbr>entrypoint.<wbr>sh</code></td>
+<td>Startup script</td>
+</tr>
+<tr>
+<td><code>import-<wbr>ca-<wbr>certs.<wbr>sh</code></td>
+<td><code>/<wbr>usr/<wbr>local/<wbr>bin/<wbr>import-<wbr>ca-<wbr>certs.<wbr>sh</code></td>
+<td>Import of custom CAs</td>
+</tr>
+<tr>
+<td><code>setenv.<wbr>sh</code></td>
+<td><code>/<wbr>usr/<wbr>local/<wbr>tomcat/<wbr>bin/<wbr>setenv.<wbr>sh</code></td>
+<td>Adds the truststore to <code>CATALINA_<wbr>OPTS</code></td>
+</tr>
+<tr>
+<td><code>chrome-<wbr>digdash.<wbr>sh</code></td>
+<td><code>/<wbr>usr/<wbr>local/<wbr>bin/<wbr>chrome-<wbr>digdash</code></td>
+<td>Chrome launcher for PDF/PPT export
+(<code>CHROME_<wbr>PATH</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>System packages added: <code>gettext</code> (<code>envsubst</code>),
+<code>curl</code>, <code>unzip</code>, <code>psmisc</code>
+(<code>killall</code>), <code>gnupg</code>,
+<code>google-chrome-stable</code> (Google APT repository),
+<code>fonts-dejavu-core</code>, <code>fonts-noto-color-emoji</code>.
+Variable set by the image:
+<code>CHROME_PATH=/usr/local/bin/chrome-digdash</code>.</p>
+<p><code>ENTRYPOINT ["/bin/bash", "/entrypoint.sh"]</code>,
+<code>CMD ["catalina.sh", "run"]</code>.</p>
+<h2 id="directory-structure">Directory Structure</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>webapps/<wbr>default/<wbr></code></td>
+<td>Unpacked DigDash webapps (<code>adminconsole</code>,
+<code>ddenterpriseapi</code>, <code>digdash_<wbr>dashboard</code>,
+<code>studio</code>, …)</td>
+</tr>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>init/<wbr></code></td>
+<td>Reference files copied into the AppData on first startup</td>
+</tr>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>appdata/<wbr></code></td>
+<td>Persistent volume (the chart's <code>appdata</code> PVC)</td>
+</tr>
+<tr>
+<td><code>${DIGDASH_<wbr>APPDATA}</code></td>
+<td>DigDash AppData,
+<code>/<wbr>opt/<wbr>digdash/<wbr>appdata/<wbr>default/<wbr></code> by
+default</td>
+</tr>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>appdata/<wbr>perm/<wbr></code></td>
+<td>Persistent customizations and logs (see below)</td>
+</tr>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>security/<wbr>cacerts</code></td>
+<td>JVM truststore regenerated at every startup</td>
+</tr>
+<tr>
+<td><code>/<wbr>certs/<wbr>ca/<wbr></code></td>
+<td>Custom CAs to import (mounted by the chart via
+<code>caCerts</code>)</td>
+</tr>
+<tr>
+<td><code>/<wbr>etc/<wbr>digdash/<wbr></code></td>
+<td><code>digdash.<wbr>properties</code> and Log4j2 configurations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="startup-entrypoint_tomcatsh">Startup
+(<code>entrypoint_tomcat.sh</code>)</h2>
+<p>The script runs at every container start, in this order:</p>
+<ol start="0" type="1">
+<li><strong>Custom CAs</strong>: <code>import-ca-certs.sh</code> copies
+the JVM <code>cacerts</code> to
+<code>/opt/digdash/security/cacerts</code>, then imports each file from
+<code>/certs/ca/</code> (PEM or DER) under the alias
+<code>custom-&lt;name&gt;-&lt;short sha256&gt;</code>. Hidden files
+(ConfigMap/Secret anchor points) are ignored; an invalid certificate
+makes the startup fail.</li>
+<li><strong>Variable injection</strong> (<code>envsubst</code>):
+<ul>
+<li>all files in <code>/etc/digdash/</code> (all variables);</li>
+<li>the files in
+<code>/opt/digdash/init/Enterprise Server/ddenterpriseapi/config/</code>,
+limited to <code>DIGDASH_LDAP_PASS</code>,
+<code>DIGDASH_ADMIN_PASS</code>, <code>RESULTCUBE_MAXSIZE</code>,
+<code>DIGDASH_AGENT_LLM_MODEL</code>,
+<code>DIGDASH_AGENT_LLM_APIKEY</code>,
+<code>DIGDASH_AGENT_LLM_BASE_URL</code>. If
+<code>DIGDASH_AUTH_TYPE</code> is <code>LDAP</code>, the
+<code>authMethod</code> / <code>sharedPasswd</code> /
+<code>allowLoginForm</code> lines of <code>digdash.properties</code> are
+commented out; otherwise <code>authMethod=External</code> is
+enabled.</li>
+</ul></li>
+<li><strong>AppData initialization</strong>: the files from
+<code>ddenterpriseapi/config/</code> and <code>ddenterpriseapi/</code>
+are copied to
+<code>${DIGDASH_APPDATA}/Enterprise Server/ddenterpriseapi/</code>
+<strong>only if they do not already exist</strong>. Modifying
+<code>serversettings.xml</code> or <code>system.xml</code> in the image
+therefore does not affect an environment that has already been
+initialized.</li>
+<li><strong><code>DIGDASH_SYSTEM</code></strong>: each
+<code>KEY=VALUE</code> line is applied to the AppData
+<code>system.xml</code> (property updated if present, otherwise added
+before <code>&lt;/SystemProperties&gt;</code>). Empty lines and
+<code>#</code> comments are ignored, values are XML-escaped.</li>
+<li><strong>Admin password</strong>: if <code>DIGDASH_ADMIN_PASS</code>
+is set, it is enforced again in the <code>supervisor_password</code>
+field of <code>serversettings.xml</code> (in clear text, DigDash
+encrypts it on the next save). This ensures consistency with the chart's
+secret after restoring an environment coming from another instance.</li>
+<li><strong>Root page</strong>: copy of
+<code>/opt/digdash/init/ROOT/</code> into
+<code>webapps/default/ROOT/</code>.</li>
+<li><strong>Persistent directories</strong>: creation of the
+<code>appdata/perm/</code> tree and of <code>filestoremove.txt</code>,
+then deletion of each file listed in <code>filestoremove.txt</code> (one
+absolute path per line).</li>
+<li><strong>External authentication</strong>:
+<ul>
+<li><code>SAML2</code>: copy of the SAML2 valve jars and
+<code>ddacs</code> webapp, IdP metadata (downloaded from
+<code>SAML_IDP_METADATA_URL</code> or read from
+<code>SAML_IDP_METADATA</code>, error exit otherwise), generation of
+<code>/opt/digdash/saml2/saml2.sec.properties</code> and injection of
+the <code>SAML2SSOValve</code> <code>&lt;Valve&gt;</code> into
+<code>server.xml</code> (replaces an existing SSO valve), fallback to
+LDAP authentication;</li>
+<li><code>OIDC</code> / <code>OPENIDCONNECT</code>: copy of the OpenID
+Connect valve and injection of the <code>OpenIDConnectSSOValve</code>
+<code>&lt;Valve&gt;</code> into <code>server.xml</code> (replaces an
+existing SSO valve). Redirect to
+<code>${DIGDASH_HOST}/digdash_oidc_endpoint/oidcendpoint</code>,
+fallback to LDAP authentication.</li>
+</ul></li>
+<li><strong>Customizations</strong>: copy of the contents of
+<code>appdata/perm/{webapps,tomcat_lib,tomcat_file,etc/digdash}</code>
+over the image.</li>
+<li><strong><code>DIGDASH_PROPERTIES</code></strong>: each
+<code>KEY=VALUE</code> line is applied to
+<code>/etc/digdash/digdash.properties</code> (replaced if present,
+otherwise appended to the end of the file).</li>
+<li><strong>Launch</strong>: <code>exec "$@"</code> (by default
+<code>catalina.sh run</code>). <code>setenv.sh</code> adds
+<code>-Djavax.net.ssl.trustStore=/opt/digdash/security/cacerts</code> to
+<code>CATALINA_OPTS</code>.</li>
+</ol>
+<h2 id="environment-variables">Environment Variables</h2>
+<p>Chart default values in parentheses; the image itself defines
+none.</p>
+<p><strong>General</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIGDASH_<wbr>APPDATA</code></td>
+<td>AppData path
+(<code>/<wbr>opt/<wbr>digdash/<wbr>appdata/<wbr>default/<wbr></code>)</td>
+</tr>
+<tr>
+<td><code>CATALINA_<wbr>OPTS</code></td>
+<td>JVM options (see <a href="#tomcat-and-jvm">Tomcat and JVM</a>)</td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>HOST</code></td>
+<td>Public host name, used for OIDC and the agent</td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>ADMIN_<wbr>PASS</code></td>
+<td>Password of the DigDash <code>admin</code> account</td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>LDAP_<wbr>PASS</code></td>
+<td>Password of <code>uid=<wbr>adminldap</code> in OpenDJ</td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>SYSTEM</code></td>
+<td><code>KEY=<wbr>VALUE</code> properties applied to
+<code>system.<wbr>xml</code></td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>PROPERTIES</code></td>
+<td><code>KEY=<wbr>VALUE</code> properties applied to
+<code>digdash.<wbr>properties</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Database</strong> (databases <code>default_ddaudit</code>,
+<code>default_comment</code>, <code>default_ddentry</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIGDASH_<wbr>DB_<wbr>JDBC_<wbr>BASE</code></td>
+<td>JDBC URL without database name:
+<code>jdbc:<wbr>postgresql:<wbr>/<wbr>/<wbr>&lt;host&gt;:<wbr>5432/<wbr></code>
+or
+<code>jdbc:<wbr>mariadb:<wbr>/<wbr>/<wbr>&lt;host&gt;:<wbr>&lt;port&gt;/<wbr></code></td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>DB_<wbr>PASS</code></td>
+<td>Password of the <code>default_<wbr>user_<wbr>*</code> users</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Authentication</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIGDASH_<wbr>AUTH_<wbr>TYPE</code></td>
+<td><code>LDAP</code> (chart default), <code>SAML2</code>,
+<code>OIDC</code> or <code>OPENIDCONNECT</code></td>
+</tr>
+<tr>
+<td><code>SHARED_<wbr>PASSWD</code></td>
+<td>Password shared between the SSO valve and DigDash</td>
+</tr>
+<tr>
+<td><code>LOGINFORM</code></td>
+<td>Displays the local login form (<code>true</code>)</td>
+</tr>
+<tr>
+<td><code>SSO_<wbr>LOGOUT</code></td>
+<td>SSO logout URL</td>
+</tr>
+<tr>
+<td><code>OIDC_<wbr>ISSUER</code></td>
+<td>OIDC provider issuer</td>
+</tr>
+<tr>
+<td><code>OIDC_<wbr>CLIENID</code></td>
+<td>OIDC client ID</td>
+</tr>
+<tr>
+<td><code>OIDC_<wbr>CLIENSECRET</code></td>
+<td>OIDC client secret</td>
+</tr>
+<tr>
+<td><code>OIDC_<wbr>USERNAME_<wbr>CLAIM</code></td>
+<td>Claim used as the identifier
+(<code>preferred_<wbr>username</code>)</td>
+</tr>
+<tr>
+<td><code>OIDC_<wbr>ADDITIONAL_<wbr>SCOPES</code></td>
+<td>Additional scopes (<code>email,<wbr>profile</code>)</td>
+</tr>
+<tr>
+<td><code>SAML_<wbr>IDP_<wbr>METADATA_<wbr>URL</code></td>
+<td>SAML2 IdP metadata URL</td>
+</tr>
+<tr>
+<td><code>SAML_<wbr>IDP_<wbr>METADATA</code></td>
+<td>IdP metadata XML content (instead of the URL)</td>
+</tr>
+<tr>
+<td><code>SAML_<wbr>SP_<wbr>ENTITY_<wbr>ID</code></td>
+<td>DigDash entity ID
+(<code>https:<wbr>/<wbr>/<wbr>&lt;host&gt;/<wbr>?spmetadata=<wbr>display</code>)</td>
+</tr>
+<tr>
+<td><code>SAML_<wbr>UID_<wbr>ATTRIBUTE</code></td>
+<td>Attribute used as the identifier (empty: NameID)</td>
+</tr>
+<tr>
+<td><code>SAML_<wbr>NAMEID_<wbr>FORMAT</code></td>
+<td>Requested NameID format (<code>unspecified</code>)</td>
+</tr>
+<tr>
+<td><code>SAML_<wbr>WANT_<wbr>MESSAGES_<wbr>SIGNED</code></td>
+<td>Require signed responses (<code>true</code>)</td>
+</tr>
+<tr>
+<td><code>SAML_<wbr>WANT_<wbr>ASSERTIONS_<wbr>SIGNED</code></td>
+<td>Require signed assertions (<code>true</code>)</td>
+</tr>
+<tr>
+<td><code>SAML_<wbr>DEBUG</code></td>
+<td>SAML2 valve traces (<code>false</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DigDash Agent (LLM)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIGDASH_<wbr>AGENT_<wbr>LLM_<wbr>BASE_<wbr>URL</code></td>
+<td>LLM provider API URL</td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>AGENT_<wbr>LLM_<wbr>APIKEY</code></td>
+<td>LLM provider API key</td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>AGENT_<wbr>LLM_<wbr>MODEL</code></td>
+<td>Model used</td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>AGENT_<wbr>PUBLIC_<wbr>BASE_<wbr>URL</code></td>
+<td>Public URL of the agent</td>
+</tr>
+<tr>
+<td><code>DIGDASH_<wbr>AGENT_<wbr>CHATBOT_<wbr>BASE_<wbr>URL</code></td>
+<td>Chatbot URL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Custom CAs</strong> (<code>import-ca-certs.sh</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CA_<wbr>SOURCE_<wbr>DIR</code></td>
+<td><code>/<wbr>certs/<wbr>ca</code></td>
+</tr>
+<tr>
+<td><code>TRUSTSTORE</code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>security/<wbr>cacerts</code></td>
+</tr>
+<tr>
+<td><code>TRUSTSTORE_<wbr>PASS</code></td>
+<td><code>changeit</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><code>setenv.sh</code> always points to
+<code>/opt/digdash/security/cacerts</code> / <code>changeit</code>:
+changing <code>TRUSTSTORE</code> or <code>TRUSTSTORE_PASS</code> also
+requires adapting <code>CATALINA_OPTS</code>.</p>
+</blockquote>
+<h2 id="persistent-customization-appdataperm">Persistent Customization
+(<code>appdata/perm</code>)</h2>
+<p>The <code>/opt/digdash/appdata/perm/</code> directory is on the
+persistent volume and makes it possible to modify the image without
+rebuilding it. Its contents are copied again at every startup:</p>
+<table>
+<thead>
+<tr>
+<th>Subdirectory</th>
+<th>Copied to</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>webapps/<wbr></code></td>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>webapps/<wbr>default/<wbr></code></td>
+<td>Added/replaced files or webapps</td>
+</tr>
+<tr>
+<td><code>tomcat_<wbr>lib/<wbr></code></td>
+<td><code>/<wbr>usr/<wbr>local/<wbr>tomcat/<wbr>lib/<wbr></code></td>
+<td>Additional Tomcat jars (a JDBC driver goes in
+<code>webapps/<wbr></code>, see <a href="#adding-a-jdbc-driver">Adding a
+JDBC Driver</a>)</td>
+</tr>
+<tr>
+<td><code>tomcat_<wbr>file/<wbr></code></td>
+<td><code>/<wbr>usr/<wbr>local/<wbr>tomcat/<wbr>conf/<wbr></code></td>
+<td>Tomcat configuration (<code>server.<wbr>xml</code>, …)</td>
+</tr>
+<tr>
+<td><code>etc/<wbr>digdash/<wbr></code></td>
+<td><code>/<wbr>etc/<wbr>digdash/<wbr></code></td>
+<td><code>digdash.<wbr>properties</code>, Log4j2</td>
+</tr>
+<tr>
+<td><code>filestoremove.<wbr>txt</code></td>
+<td>—</td>
+<td>Image files to delete at startup</td>
+</tr>
+<tr>
+<td><code>logs/<wbr></code></td>
+<td>—</td>
+<td>DigDash application logs</td>
+</tr>
+<tr>
+<td><code>iods/<wbr>default/<wbr></code></td>
+<td>—</td>
+<td>IODS scripts (<code>studio.<wbr>iods_<wbr>exe_<wbr>path</code> and
+<code>ddenterpriseapi.<wbr>iods_<wbr>exe_<wbr>path</code> in
+<code>digdash.<wbr>properties</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>A file placed in <code>etc/digdash/</code> completely replaces the
+one in the image, after variable injection: it is not processed by
+<code>envsubst</code>. <code>DIGDASH_PROPERTIES</code>, however, is
+applied after the copy.</p>
+</blockquote>
+<h2 id="adding-a-jdbc-driver">Adding a JDBC Driver</h2>
+<p>The procedure is the one in the DigDash documentation, <a
+href="https://doc.digdash.com/xwiki/wiki/dd2026r1/view/Digdash/deployment/Connectivity_Database/adding_jdbc_driver/">Ajout
+Pilote JDBC</a> (adding a JDBC driver): copy the driver jar into the
+<code>ddenterpriseapi</code> and <code>studio</code> webapps
+(<code>WEB-INF/lib</code>), then declare the driver in
+<code>sqldriverrepository.xml</code> if it is not already there. In the
+container, these files revert to the image's at every startup: they
+therefore go in <code>appdata/perm/webapps/</code>, copied over
+<code>/opt/digdash/webapps/default/</code> (step 8 of the startup).</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Path in /opt/digdash/appdata/perm/</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Driver jar (server)</td>
+<td><code>webapps/<wbr>ddenterpriseapi/<wbr>WEB-<wbr>INF/<wbr>lib/<wbr>&lt;driver&gt;.<wbr>jar</code></td>
+</tr>
+<tr>
+<td>Driver jar (Studio)</td>
+<td><code>webapps/<wbr>studio/<wbr>WEB-<wbr>INF/<wbr>lib/<wbr>&lt;driver&gt;.<wbr>jar</code></td>
+</tr>
+<tr>
+<td>Declaration, if the driver is not already there</td>
+<td><code>webapps/<wbr>ddenterpriseapi/<wbr>WEB-<wbr>INF/<wbr>classes/<wbr>resources/<wbr>config/<wbr>sqldriverrepository.<wbr>xml</code></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>For a declaration, start from the image's file and edit it as the
+DigDash documentation describes:
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> cp <span class="op">&lt;</span>namespace<span class="op">&gt;</span>/<span class="op">&lt;</span>pod<span class="op">&gt;</span>:/opt/digdash/webapps/default/ddenterpriseapi/WEB-INF/classes/resources/config/sqldriverrepository.xml <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  sqldriverrepository.xml <span class="at">-c</span> digdash</span></code></pre></div></li>
+<li>Put the files in <code>perm/webapps/</code> of the
+<code>appdata</code> volume, with the chart's filebrowser
+(<code>filebrowser.enabled: true</code>, which shows the root of the
+volume) or with <code>kubectl</code>:
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">P</span><span class="op">=</span>/opt/digdash/appdata/perm/webapps</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> exec <span class="op">&lt;</span>pod<span class="op">&gt;</span> -c digdash <span class="at">-n</span> <span class="op">&lt;</span>namespace<span class="op">&gt;</span> -- mkdir <span class="at">-p</span> <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">$P</span>/ddenterpriseapi/WEB-INF/lib <span class="va">$P</span>/studio/WEB-INF/lib <span class="va">$P</span>/ddenterpriseapi/WEB-INF/classes/resources/config</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> cp ojdbc11.jar <span class="op">&lt;</span>namespace<span class="op">&gt;</span>/<span class="op">&lt;</span>pod<span class="op">&gt;</span>:<span class="va">$P</span>/ddenterpriseapi/WEB-INF/lib/ojdbc11.jar <span class="at">-c</span> digdash</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> cp ojdbc11.jar <span class="op">&lt;</span>namespace<span class="op">&gt;</span>/<span class="op">&lt;</span>pod<span class="op">&gt;</span>:<span class="va">$P</span>/studio/WEB-INF/lib/ojdbc11.jar <span class="at">-c</span> digdash</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> cp sqldriverrepository.xml <span class="op">&lt;</span>namespace<span class="op">&gt;</span>/<span class="op">&lt;</span>pod<span class="op">&gt;</span>:<span class="va">$P</span>/ddenterpriseapi/WEB-INF/classes/resources/config/sqldriverrepository.xml <span class="at">-c</span> digdash</span></code></pre></div></li>
+<li>Restart DigDash, as the files are only copied when the container
+starts, then check the copy in the logs (<code>Copie webapps: …</code>
+lines):
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> rollout restart deployment/<span class="op">&lt;</span>deployment<span class="op">&gt;</span> -n <span class="op">&lt;</span>namespace<span class="op">&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> logs <span class="op">&lt;</span>pod<span class="op">&gt;</span> -c digdash <span class="at">-n</span> <span class="op">&lt;</span>namespace<span class="op">&gt;</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">&#39;Copie webapps&#39;</span></span></code></pre></div></li>
+</ol>
+<p>Unlike a standard installation, where the DigDash documentation asks
+to redo the procedure at every update, the files in <code>perm/</code>
+survive an image update. But a <code>sqldriverrepository.xml</code>
+placed there replaces the new version's: after a DigDash update, take it
+again from the image and carry the declaration over.</p>
+<p>To remove a driver shipped with DigDash (the
+<code>mariadb-java-client-*.jar</code> of both webapps for the native
+MySQL driver, for example), list its absolute paths in
+<code>perm/filestoremove.txt</code>, processed before the copy; the name
+carries the jar version, to be checked after an update. To remove an
+added driver, delete its files from <code>perm/webapps/</code> and
+restart.</p>
+<p>Outside Kubernetes, the principle is the same on the volume mounted
+on <code>/opt/digdash/appdata</code>, with <code>docker cp</code> and a
+container restart.</p>
+<h2 id="tomcat-and-jvm">Tomcat and JVM</h2>
+<p><strong><code>server.xml</code></strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP port</td>
+<td><code>8080</code></td>
+</tr>
+<tr>
+<td><code>maxThreads</code></td>
+<td><code>10000</code></td>
+</tr>
+<tr>
+<td><code>maxConnections</code></td>
+<td><code>30000</code></td>
+</tr>
+<tr>
+<td><code>maxPostSize</code></td>
+<td><code>629145600</code> (600 MB)</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>enabled</td>
+</tr>
+<tr>
+<td>Reverse proxy</td>
+<td><code>RemoteIpValve</code> (<code>X-<wbr>Forwarded-<wbr>For</code>,
+<code>X-<wbr>Forwarded-<wbr>Proto</code>)</td>
+</tr>
+<tr>
+<td>Error page</td>
+<td>without report or server version</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chart <code>CATALINA_OPTS</code></strong>:
+<code>-XX:InitialRAMPercentage=90 -XX:MinRAMPercentage=91 -XX:MaxRAMPercentage=92 -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true -Djava.security.egd=file:/dev/urandom -Dfile.encoding=UTF-8 -DPROP_MAX_CONCURRENT_TOTAL=5000 -DPROP_MAX_CONCURRENT_CON_PER_HOST=5000 --add-opens=… -Duser.timezone=Europe/Paris</code>.
+Outside the chart, <code>CATALINA_OPTS</code> must be provided
+explicitly: the image only defines the truststore.</p>
+<h2 id="pdfppt-export-headless-chrome">PDF/PPT Export (Headless
+Chrome)</h2>
+<p>DigDash's PDF/PPT export through its NodeJS service (OSM flows, …)
+drives a headless Chrome found via <code>CHROME_PATH</code>, and stops
+its previous processes with <code>killall</code>. The image therefore
+ships Google Chrome stable (Ubuntu's <code>chromium</code> package is
+only a snap launcher, unusable in a container) and
+<code>psmisc</code>.</p>
+<p><code>CHROME_PATH</code> points to
+<code>/usr/local/bin/chrome-digdash</code>, a launcher that adds
+<code>--no-sandbox</code> and <code>--disable-dev-shm-usage</code>:
+without these options, which DigDash does not pass, Chrome does not
+start in the pod (non-root user without capabilities or privilege
+escalation, <code>/dev/shm</code> limited to 64 MB).</p>
+<h2 id="logs">Logs</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>appdata/<wbr>perm/<wbr>logs/<wbr>ddenterpriseapi.<wbr>log</code></td>
+<td>DigDash server</td>
+</tr>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>appdata/<wbr>perm/<wbr>logs/<wbr>dashboard.<wbr>log</code></td>
+<td>Dashboards</td>
+</tr>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>appdata/<wbr>perm/<wbr>logs/<wbr>studio.<wbr>log</code></td>
+<td>Studio</td>
+</tr>
+<tr>
+<td><code>/<wbr>opt/<wbr>digdash/<wbr>appdata/<wbr>perm/<wbr>logs/<wbr>digdash_<wbr>agent.<wbr>log</code></td>
+<td>DigDash Agent</td>
+</tr>
+<tr>
+<td>Standard output</td>
+<td>Startup script and Tomcat</td>
+</tr>
+</tbody>
+</table>
+<p>Files are archived as <code>&lt;name&gt;-&lt;n&gt;.log.gz</code>.
+Paths are defined in <code>/etc/digdash/log4j2_*.properties</code>.</p>
+<h2 id="published-tags">Published Tags</h2>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Tag</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release</td>
+<td><code>&lt;version&gt;</code></td>
+<td><code>2026R1_<wbr>P03</code></td>
+</tr>
+<tr>
+<td>Major release (<code>YYYYRn</code>)</td>
+<td><code>&lt;version&gt;</code> and
+<code>&lt;version&gt;_<wbr>latest</code></td>
+<td><code>2026R1</code>, <code>2026R1_<wbr>latest</code></td>
+</tr>
+<tr>
+<td>Version <code>2026R1</code></td>
+<td>additionally <code>latest</code></td>
+<td><code>latest</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="digdash-opendj">digdash-opendj</h1>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td><code>openidentityplatform/<wbr>opendj:<wbr>5.<wbr>1.<wbr>2</code></td>
+</tr>
+<tr>
+<td>Registry</td>
+<td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>opendj</code></td>
+</tr>
+<tr>
+<td>Tags</td>
+<td><code>5.<wbr>1.<wbr>2</code>, <code>latest</code></td>
+</tr>
+<tr>
+<td>User</td>
+<td><code>1001</code></td>
+</tr>
+</tbody>
+</table>
+<p>The image adds <code>envsubst</code> and the
+<code>bootstrap.ldif</code> file (copied to
+<code>/opt/opendj/bootstrap/data/01-data.ldif</code>). At startup,
+<code>entrypoint-opendj.sh</code> injects the environment variables into
+the files in <code>/opt/opendj/bootstrap/data/</code> then launches
+<code>/opt/opendj/run.sh</code> from the base image.</p>
+<p>The LDIF creates the <code>ou=default,dc=digdash,dc=com</code> tree
+expected by DigDash (<code>users</code>, <code>roles</code>,
+<code>acls</code>, <code>group_acls</code>, <code>documents</code>,
+<code>applications</code>) and the <code>uid=adminldap</code> service
+account, whose password is <code>${ROOT_PASSWORD}</code>. The server
+listens on port <code>1389</code>; DigDash connects to it on
+<code>127.0.0.1:1389</code> (sidecar in the same pod).</p>
+<p>Base image variables used by the chart: <code>ROOT_PASSWORD</code>,
+<code>BASE_DN</code>, <code>ADD_BASE_ENTRY</code>. Persistent data:
+<code>/opt/opendj/data/</code>.</p>
+<hr />
+<h1 id="digdash-postgresql">digdash-postgresql</h1>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td><code>bitnami/<wbr>postgresql:<wbr>latest</code></td>
+</tr>
+<tr>
+<td>Registry</td>
+<td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>postgresql</code></td>
+</tr>
+<tr>
+<td>Tags</td>
+<td><code>18.<wbr>4.<wbr>0</code>, <code>latest</code></td>
+</tr>
+<tr>
+<td>User</td>
+<td><code>1000:<wbr>1000</code></td>
+</tr>
+</tbody>
+</table>
+<p>The image merely assigns <code>/opt/bitnami</code>,
+<code>/bitnami</code>, <code>/docker-entrypoint-initdb.d</code> and
+<code>/docker-entrypoint-preinitdb.d</code> to UID/GID <code>1000</code>
+(including group permissions) to run rootless with the chart's
+<code>fsGroup</code>. The database creation script is provided by the
+chart (ConfigMap mounted in <code>/docker-entrypoint-initdb.d</code>).
+Data: <code>/bitnami/postgresql</code>
+(<code>PGDATA=/bitnami/postgresql/data</code>).</p>
+<hr />
+<h1 id="digdash-mariadb">digdash-mariadb</h1>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td><code>bitnami/<wbr>mariadb:<wbr>latest</code></td>
+</tr>
+<tr>
+<td>Registry</td>
+<td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>mariadb</code></td>
+</tr>
+<tr>
+<td>Tags</td>
+<td><code>12.<wbr>2.<wbr>2</code>, <code>latest</code></td>
+</tr>
+<tr>
+<td>User</td>
+<td><code>1000:<wbr>1000</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same principle as the PostgreSQL image: <code>/opt/bitnami</code>,
+<code>/bitnami</code> and <code>/docker-entrypoint-initdb.d</code> are
+assigned to UID/GID <code>1000</code>. The SQL initialization script is
+provided by the chart.</p>
+<blockquote>
+<p>The <code>18.4.0</code> and <code>12.2.2</code> tags are set by the
+build scripts, but the image is built from Bitnami's <code>latest</code>
+tag: the version actually embedded is that of <code>latest</code> at
+build time.</p>
+</blockquote>
+<hr />
+<h1 id="removed-emudhra-certificate-authorities">Removed eMudhra
+Certificate Authorities</h1>
+<p>The eMudhra authorities compromised in October 2026 (CVE-2026-91403
+on the OpenJDK side: 4 roots and 16 intermediates) are removed from
+every image (<code>digdash-tomcat</code>, <code>digdash-opendj</code>,
+<code>digdash-postgresql</code>, <code>digdash-mariadb</code>) when they
+are built: system bundle, Java <code>cacerts</code> and bundled PEM
+stores (certifi, botocore, …). The build fails if any remains. The
+truststore regenerated at <code>digdash-tomcat</code> startup
+(<code>import-ca-certs.sh</code>) starts from the JVM's already cleaned
+<code>cacerts</code>.</p>
+<blockquote>
+<p>Stores compiled into binaries (Chrome, NSS
+<code>libnssckbi.so</code>) are out of this removal's reach: they follow
+their packages' updates, hence the value of rebuilding the images.</p>
+</blockquote>
+<hr />
+<h1 id="image-updates">Image Updates</h1>
+<p><code>digdash-opendj</code>, <code>digdash-postgresql</code> and
+<code>digdash-mariadb</code> are rebuilt without cache every week and
+pushed again with the same tags: they thus receive the security fixes of
+their base image and packages. <code>digdash-tomcat</code> is built for
+each DigDash version (see <a href="#published-tags">Published
+Tags</a>).</p>
+<hr />
+<h1 id="running-outside-kubernetes-local-test">Running Outside
+Kubernetes (Local Test)</h1>
+<p>The supported mode is the Helm chart. For a local test, DigDash must
+reach OpenDJ on <code>127.0.0.1:1389</code>, which requires sharing the
+network namespace of the two containers:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> network create digdash</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">--name</span> digdash-ldap <span class="at">--network</span> digdash <span class="at">-p</span> 8080:8080 <span class="dt">\</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> ROOT_PASSWORD=<span class="st">&#39;LdapPassword&#39;</span> <span class="dt">\</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> BASE_DN=<span class="st">&#39;dc=digdash,dc=com&#39;</span> <span class="dt">\</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  registry.digdash.com/bi/digdash-opendj:latest</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">--name</span> digdash <span class="at">--network</span> container:digdash-ldap <span class="dt">\</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> DIGDASH_APPDATA=/opt/digdash/appdata/default/ <span class="dt">\</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> DIGDASH_AUTH_TYPE=LDAP <span class="dt">\</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> DIGDASH_ADMIN_PASS=<span class="st">&#39;AdminPassword&#39;</span> <span class="dt">\</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> DIGDASH_LDAP_PASS=<span class="st">&#39;LdapPassword&#39;</span> <span class="dt">\</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> DIGDASH_DB_JDBC_BASE=<span class="st">&#39;jdbc:postgresql://&lt;postgres-host&gt;:5432/&#39;</span> <span class="dt">\</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> DIGDASH_DB_PASS=<span class="st">&#39;DbPassword&#39;</span> <span class="dt">\</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> CATALINA_OPTS=<span class="st">&#39;-XX:MaxRAMPercentage=80 -Djava.awt.headless=true -Dfile.encoding=UTF-8&#39;</span> <span class="dt">\</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> digdash-appdata:/opt/digdash/appdata <span class="dt">\</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  registry.digdash.com/bi/digdash-tomcat:2026R1</span></code></pre></div>
+<p>Port <code>8080</code> is published on the OpenDJ container, whose
+network DigDash shares. The databases <code>default_ddaudit</code>,
+<code>default_comment</code> and <code>default_ddentry</code> and their
+<code>default_user_*</code> users must exist beforehand, and the license
+must be placed manually (the chart does this via its postStart
+script).</p>
+</body>
+</html>

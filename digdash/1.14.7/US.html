@@ -3057,8 +3057,9 @@ key)</td>
 </tr>
 </tbody>
 </table>
-<p>The image startup details are in the Docker images documentation
-(<code>entrypoint_tomcat.sh</code> section).</p>
+<p>The image startup details are in the DigDash Docker documentation
+(<code>entrypoint_tomcat.sh</code> section), published at <a
+href="https://digdash-dev.github.io/digdash-helm-docs/">https://digdash-dev.github.io/digdash-helm-docs/</a>.</p>
 <hr />
 <h1 id="logs-and-diagnostics">Logs and diagnostics</h1>
 <h2 id="init-containers-sidecars">Init containers (sidecars)</h2>
@@ -3167,8 +3168,9 @@ external access requires a dedicated exposure rule created separately
 continuously — disable it after use.</p>
 <hr />
 <h1 id="docker-images">Docker images</h1>
-<p>Image contents, build and startup are detailed in
-<code>docker/Technical Documentation Digdash Docker Images_US_V1.12.1.md</code>.</p>
+<p>Image contents and startup are detailed in the DigDash Docker
+documentation, published at <a
+href="https://digdash-dev.github.io/digdash-helm-docs/">https://digdash-dev.github.io/digdash-helm-docs/</a>.</p>
 <h2 id="digdash-tomcat">digdash-tomcat</h2>
 <table>
 <thead>
@@ -3188,13 +3190,9 @@ configurable at build time)</td>
 <td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>tomcat</code></td>
 </tr>
 <tr>
-<td>Build script</td>
-<td><code>docker/<wbr>digdash-<wbr>tomcat/<wbr>build.<wbr>sh</code></td>
-</tr>
-<tr>
 <td>Version</td>
-<td>Defined by <code>DIGDASH_<wbr>VERSION</code> in
-<code>.<wbr>env</code></td>
+<td>DigDash version, carried by the tag (<code>image.<wbr>tag</code>,
+see "Published Tags" in the Docker documentation)</td>
 </tr>
 </tbody>
 </table>
@@ -3285,10 +3283,6 @@ support (reverse proxy)</li>
 <td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>opendj</code></td>
 </tr>
 <tr>
-<td>Build script</td>
-<td><code>docker/<wbr>digdash-<wbr>opendj/<wbr>build.<wbr>sh</code></td>
-</tr>
-<tr>
 <td>Version</td>
 <td><code>5.<wbr>1.<wbr>2</code></td>
 </tr>
@@ -3313,10 +3307,6 @@ variables are injected via <code>envsubst</code> at startup.</p>
 <tr>
 <td>Registry</td>
 <td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>mariadb</code></td>
-</tr>
-<tr>
-<td>Build script</td>
-<td><code>docker/<wbr>digdash-<wbr>mariadb/<wbr>build.<wbr>sh</code></td>
 </tr>
 <tr>
 <td>Chart tag</td>
@@ -3345,10 +3335,6 @@ mechanism.</p>
 <tr>
 <td>Registry</td>
 <td><code>registry.<wbr>digdash.<wbr>com/<wbr>bi/<wbr>digdash-<wbr>postgresql</code></td>
-</tr>
-<tr>
-<td>Build script</td>
-<td><code>docker/<wbr>digdash-<wbr>postgres/<wbr>build.<wbr>sh</code></td>
 </tr>
 <tr>
 <td>Chart tag</td>
