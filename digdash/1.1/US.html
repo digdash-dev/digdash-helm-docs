@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CONSULTING_DT_PUBLIC_Technical Documentation Digdash Helm Chart_US_V1.1</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">CONSULTING_DT_PUBLIC_Technical Documentation Digdash
+Helm Chart_US_V1.1</h1>
+</header>
+<h1 id="helm-chart-digdash">Helm Chart Digdash</h1>
+<p>Technical documentation for the Helm chart used to deploy DigiDash BI
+on Kubernetes.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#secrets-and-credentials">Secrets and credentials</a></li>
+<li><a href="#private-registry">Private registry</a></li>
+<li><a href="#environment-variables">Environment variables</a></li>
+<li><a href="#persistent-storage">Persistent storage</a></li>
+<li><a href="#database">Database</a></li>
+<li><a href="#service-exposure">Service exposure</a></li>
+<li><a href="#tls-certificate">TLS certificate</a></li>
+<li><a href="#autoscaling">Autoscaling</a></li>
+<li><a href="#license-management">License management</a></li>
+<li><a href="#authentication">Authentication</a></li>
+<li><a href="#docker-images">Docker images</a></li>
+<li><a href="#logs-and-diagnostics">Logs and diagnostics</a></li>
+<li><a href="#kubernetes-resources-created">Kubernetes resources
+created</a></li>
+</ul>
+<hr />
+<h2 id="overview">Overview</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chart</td>
+<td>digdash</td>
+</tr>
+<tr class="even">
+<td>Chart version</td>
+<td>1.1.0</td>
+</tr>
+<tr class="odd">
+<td>App version</td>
+<td>2025R2</td>
+</tr>
+<tr class="even">
+<td>Main image</td>
+<td><code>registry.digdash.com/bi/digdash-tomcat</code></td>
+</tr>
+<tr class="odd">
+<td>LDAP image</td>
+<td><code>registry.digdash.com/bi/digdash-opendj</code></td>
+</tr>
+</tbody>
+</table>
+<p>This chart deploys DigiDash Enterprise in a Kubernetes pod composed
+of:</p>
+<ul>
+<li><strong>digdash-tomcat</strong>: Tomcat 10 / JDK 17 application
+server</li>
+<li><strong>digdash-opendj</strong>: OpenDJ LDAP directory (sidecar with
+<code>restartPolicy: Always</code>)</li>
+<li><strong>database</strong>: CNPG (external PostgreSQL Cluster) or
+MariaDB (sidecar)</li>
+</ul>
+<hr />
+<h2 id="architecture">Architecture</h2>
+<h3 id="cnpg-mode-default">CNPG mode (default)</h3>
+<pre><code>Pod
+├── initContainer: wait-for-postgres  → Waits for PostgreSQL (CNPG) to be ready
+├── initContainer: fix-permissions    → Fix permissions of PVC openldap (chown 1001:1000)
+├── sidecar: digdash-ldap             → OpenDJ LDAP server (restartPolicy: Always)
+│     └── PVC openldap (10 Gi)
+└── container: digdash                → DigiDash Tomcat application
+      └── PVC appdata (60 Gi)</code></pre>
+<h3 id="mariadb-mode-sidecar">MariaDB mode (sidecar)</h3>
+<pre><code>Pod
+├── initContainer: fix-permissions-mariadb  → Fix permissions of PVC mariadb (chown 999:999)
+├── initContainer: fix-permissions          → Fix permissions of PVC openldap (chown 1001:1000)
+├── sidecar: digdash-mariadb                → MariaDB (restartPolicy: Always)
+│     └── PVC mariadb (10 Gi)
+├── sidecar: digdash-ldap                   → OpenDJ LDAP server (restartPolicy: Always)
+│     └── PVC openldap (10 Gi)
+└── container: digdash                      → DigiDash Tomcat application
+      └── PVC appdata (60 Gi)</code></pre>
+<p>The OpenDJ sidecars (and MariaDB in <code>mariadb</code> mode) are
+started <strong>before</strong> the main container thanks to
+<code>restartPolicy: Always</code> on the init containers, which keeps
+them running throughout the pod's lifetime.</p>
+<p>The containers share the same network address
+(<code>localhost</code>):</p>
+<ul>
+<li>Tomcat → LDAP on <code>127.0.0.1:1389</code></li>
+<li>Tomcat → MariaDB on <code>127.0.0.1:3306</code>
+(<code>mariadb</code> mode)</li>
+<li>Tomcat → PostgreSQL via CNPG DNS
+<code>&lt;fullname&gt;-pg-rw:5432</code> (<code>cnpg</code> mode)</li>
+</ul>
+<hr />
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Kubernetes &gt;= 1.29 (required for
+<code>restartPolicy: Always</code> on init containers)</li>
+<li>Helm &gt;= 3.x</li>
+<li>Access to the private registry <code>registry.digdash.com</code>
+(see <a href="#private-registry">Private registry</a>)</li>
+<li>(<code>cnpg</code> mode) CloudNativePG operator installed in the
+cluster</li>
+<li>(Optional) Gateway API installed for use with HTTPRoutes</li>
+</ul>
+<hr />
+<h2 id="installation">Installation</h2>
+<h3 id="from-the-private-oci-registry-recommended">From the private OCI
+registry (Recommended)</h3>
+<p>The DigiDash chart is distributed through a private OCI registry. You
+must authenticate before installing it:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> registry login registry.digdash.com <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--username</span> <span class="op">&lt;</span>your-username<span class="op">&gt;</span> <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--password</span> <span class="op">&lt;</span>your-password<span class="op">&gt;</span></span></code></pre></div>
+<p>Once authenticated, you can install the chart directly from the
+registry:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> install digdash oci://registry.digdash.com/bi/digdash/digdash <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--version</span> 1.1.0 <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-f</span> my-values.yaml <span class="dt">\</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--namespace</span> digdash <span class="at">--create-namespace</span></span></code></pre></div>
+<p><em>(Do not forget to set your <code>imageCredentials</code> and
+secrets in your <code>my-values.yaml</code> file or via
+<code>--set</code>, as detailed in the following examples.)</em></p>
+<h3 id="from-a-local-archive">From a local archive</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> install digdash ./chart/digdash <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--set</span> secret.adminPassword=<span class="st">&quot;MyPassword!&quot;</span> <span class="dt">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--set</span> secret.ldapPassword=<span class="st">&quot;MyLDAPPassword!&quot;</span> <span class="dt">\</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--set</span> secret.licenseKey=<span class="st">&quot;XXXX-XXXX-XXXX-XXXX&quot;</span> <span class="dt">\</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--set</span> secret.dbPassword=<span class="st">&quot;MyDBPassword!&quot;</span> <span class="dt">\</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--set</span> imageCredentials.username=<span class="st">&quot;my-user&quot;</span> <span class="dt">\</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--set</span> imageCredentials.password=<span class="st">&quot;my-password&quot;</span> <span class="dt">\</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">--namespace</span> digdash <span class="at">--create-namespace</span></span></code></pre></div>
+<h3 id="with-a-custom-values-file-recommended">With a custom values file
+(recommended)</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> install digdash ./chart/digdash <span class="dt">\</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-f</span> my-values.yaml <span class="dt">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--namespace</span> digdash <span class="at">--create-namespace</span></span></code></pre></div>
+<h3 id="from-the-tgz-file">From the <code>.tgz</code> file</h3>
+<p>After packaging the chart:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> package chart/digdash</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> install digdash digdash-1.1.0.tgz <span class="dt">\</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-f</span> my-values.yaml <span class="dt">\</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--namespace</span> digdash <span class="at">--create-namespace</span></span></code></pre></div>
+<h3 id="upgrade">Upgrade</h3>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> upgrade digdash ./chart/digdash <span class="at">-f</span> my-values.yaml <span class="at">-n</span> digdash</span></code></pre></div>
+<h3 id="uninstallation">Uninstallation</h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> uninstall digdash <span class="at">-n</span> digdash</span></code></pre></div>
+<blockquote>
+<p>⚠️ <strong>WARNING</strong>: PVCs <strong>are deleted</strong>
+automatically during a <code>helm uninstall</code> because they are
+managed by Helm. If the Reclaim Policy of your PersistentVolumes is set
+to <code>Delete</code> (the default behavior), <strong>your data will be
+permanently lost</strong>. Make sure to back up your data or change the
+Reclaim Policy to <code>Retain</code> before uninstalling.</p>
+</blockquote>
+<hr />
+<h2 id="configuration">Configuration</h2>
+<p>Full reference of the <code>values.yaml</code> parameters.</p>
+<h3 id="replicas">Replicas</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>replicaCount</code></td>
+<td>Number of pod replicas</td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>DigiDash stores data on a <code>ReadWriteOnce</code> PVC. Only a
+single replica is supported with the default configuration. HPA is
+disabled.</p>
+</blockquote>
+<hr />
+<h3 id="main-image-image">Main image (<code>image</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>image.repository</code></td>
+<td>DigiDash Tomcat Docker image</td>
+<td><code>registry.digdash.com/bi/digdash-tomcat</code></td>
+</tr>
+<tr class="even">
+<td><code>image.tag</code></td>
+<td>Image tag</td>
+<td><code>latest</code></td>
+</tr>
+<tr class="odd">
+<td><code>image.pullPolicy</code></td>
+<td>Image pull policy</td>
+<td><code>Always</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>In production, pin a specific tag (e.g. <code>2025R2</code>) and use
+<code>IfNotPresent</code> to ensure reproducible deployments.</p>
+</blockquote>
+<hr />
+<h3 id="ldap-sidecar-initcontainers">LDAP sidecar
+(<code>initContainers</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>initContainers.repository</code></td>
+<td>OpenDJ Docker image</td>
+<td><code>registry.digdash.com/bi/digdash-opendj</code></td>
+</tr>
+<tr class="even">
+<td><code>initContainers.tag</code></td>
+<td>OpenDJ image tag</td>
+<td><code>latest</code></td>
+</tr>
+<tr class="odd">
+<td><code>initContainers.pullPolicy</code></td>
+<td>Image pull policy</td>
+<td><code>Always</code></td>
+</tr>
+<tr class="even">
+<td><code>initContainers.env</code></td>
+<td>OpenDJ environment variables</td>
+<td>See LDAP section</td>
+</tr>
+<tr class="odd">
+<td><code>initContainers.volumeMounts</code></td>
+<td>OpenDJ volume mounts</td>
+<td><code>/opt/opendj/data/</code> → PVC <code>openldap</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="secrets-and-credentials">Secrets and credentials</h2>
+<p>Passwords and the license key are managed through the
+<code>secret</code> section.</p>
+<h3 id="automatic-secret-creation">Automatic Secret creation</h3>
+<p>By default (<code>secret.create: true</code>), the chart creates a
+<code>&lt;fullname&gt;-credentials</code> Secret from the values:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">secret</span><span class="kw">:</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">create</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">adminPassword</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span><span class="co">   # DigiDash administrator password</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ldapPassword</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span><span class="co">    # OpenDJ root password (ROOT_PASSWORD)</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">licenseKey</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span><span class="co">      # DigiDash license key</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dbPassword</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span><span class="co">      # Database password (CNPG or MariaDB)</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sharedPassword</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span><span class="co">  # SSO shared password (SHARED_PASSWD)</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">oidcClientSecret</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span><span class="co"> # OIDC client secret (OIDC_CLIENSECRET)</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ovhApiKey</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span><span class="co">       # LLM/OpenAI API key (OVH_API_KEY)</span></span></code></pre></div>
+<p>The created Secret contains the keys: <code>adminPassword</code>,
+<code>ldapPassword</code>, <code>licenseKey</code>,
+<code>dbPassword</code>, <code>sharedPassword</code>,
+<code>oidcClientSecret</code>, <code>ovhApiKey</code>.</p>
+<p>These values are automatically injected into the containers through
+<code>valueFrom.secretKeyRef</code> — <strong>do not duplicate
+them</strong> in <code>image.env</code>.</p>
+<h3 id="using-an-existing-secret-recommended-in-production">Using an
+existing Secret (recommended in production)</h3>
+<p>To avoid storing passwords in <code>values.yaml</code>, create the
+Secret manually and disable automatic creation:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create secret generic digdash-credentials <span class="dt">\</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--from-literal</span><span class="op">=</span>adminPassword=<span class="st">&#39;MyPassword!&#39;</span> <span class="dt">\</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--from-literal</span><span class="op">=</span>ldapPassword=<span class="st">&#39;MyLDAPPassword!&#39;</span> <span class="dt">\</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--from-literal</span><span class="op">=</span>licenseKey=<span class="st">&#39;XXXX-XXXX-XXXX-XXXX&#39;</span> <span class="dt">\</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--from-literal</span><span class="op">=</span>dbPassword=<span class="st">&#39;MyDBPassword!&#39;</span> <span class="dt">\</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--from-literal</span><span class="op">=</span>sharedPassword=<span class="st">&#39;MySSOSecret!&#39;</span> <span class="dt">\</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--from-literal</span><span class="op">=</span>oidcClientSecret=<span class="st">&#39;MyOIDCSecret!&#39;</span> <span class="dt">\</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">--from-literal</span><span class="op">=</span>ovhApiKey=<span class="st">&#39;sk-...&#39;</span> <span class="dt">\</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">-n</span> digdash</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">secret</span><span class="kw">:</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">create</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">existingSecretName</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;digdash-credentials&quot;</span></span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>secret.create</code></td>
+<td>Create the Secret from the values below</td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>secret.existingSecretName</code></td>
+<td>Name of an existing Secret (if <code>create: false</code>)</td>
+<td><code>""</code></td>
+</tr>
+<tr class="odd">
+<td><code>secret.adminPassword</code></td>
+<td>DigiDash administrator password</td>
+<td><code>""</code></td>
+</tr>
+<tr class="even">
+<td><code>secret.ldapPassword</code></td>
+<td>OpenDJ root password</td>
+<td><code>""</code></td>
+</tr>
+<tr class="odd">
+<td><code>secret.licenseKey</code></td>
+<td>DigiDash license key</td>
+<td><code>""</code></td>
+</tr>
+<tr class="even">
+<td><code>secret.dbPassword</code></td>
+<td>Database password</td>
+<td><code>""</code></td>
+</tr>
+<tr class="odd">
+<td><code>secret.sharedPassword</code></td>
+<td>SSO shared password (<code>SHARED_PASSWD</code>)</td>
+<td><code>""</code></td>
+</tr>
+<tr class="even">
+<td><code>secret.oidcClientSecret</code></td>
+<td>OIDC client secret (<code>OIDC_CLIENSECRET</code>)</td>
+<td><code>""</code></td>
+</tr>
+<tr class="odd">
+<td><code>secret.ovhApiKey</code></td>
+<td>LLM/OpenAI API key (<code>OVH_API_KEY</code>)</td>
+<td><code>""</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="private-registry">Private registry</h2>
+<h3 id="automatic-docker-registry-secret-creation">Automatic
+docker-registry Secret creation</h3>
+<p>By default (<code>imageCredentials.create: true</code>), the chart
+automatically creates the <code>&lt;fullname&gt;-registry</code>
+Secret:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">imageCredentials</span><span class="kw">:</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">create</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">registry</span><span class="kw">:</span><span class="at"> registry.digdash.com</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">username</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">password</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span></span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>imageCredentials.create</code></td>
+<td>Automatically create the docker-registry Secret</td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>imageCredentials.registry</code></td>
+<td>Private registry URL</td>
+<td><code>registry.digdash.com</code></td>
+</tr>
+<tr class="odd">
+<td><code>imageCredentials.username</code></td>
+<td>Registry username</td>
+<td><code>""</code></td>
+</tr>
+<tr class="even">
+<td><code>imageCredentials.password</code></td>
+<td>Registry password</td>
+<td><code>""</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="using-an-existing-secret">Using an existing Secret</h3>
+<p>To use a pre-created registry Secret, disable automatic creation and
+reference the secret manually:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create secret docker-registry digdash-registry-secret <span class="dt">\</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--docker-server</span><span class="op">=</span>registry.digdash.com <span class="dt">\</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--docker-username</span><span class="op">=&lt;</span>user<span class="op">&gt;</span> <span class="dt">\</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--docker-password</span><span class="op">=&lt;</span>password<span class="op">&gt;</span> <span class="dt">\</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-n</span> digdash</span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">imageCredentials</span><span class="kw">:</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">create</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">imagePullSecrets</span><span class="kw">:</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> digdash-registry-secret</span></span></code></pre></div>
+<hr />
+<h3 id="service-account">Service Account</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>serviceAccount.create</code></td>
+<td>Create a dedicated ServiceAccount</td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>serviceAccount.automount</code></td>
+<td>Automatically mount the credentials</td>
+<td><code>false</code></td>
+</tr>
+<tr class="odd">
+<td><code>serviceAccount.annotations</code></td>
+<td>ServiceAccount annotations (e.g. AWS IRSA)</td>
+<td><code>{}</code></td>
+</tr>
+<tr class="even">
+<td><code>serviceAccount.name</code></td>
+<td>Explicit name (auto-generated if empty)</td>
+<td><code>""</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="service">Service</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>service.type</code></td>
+<td>K8s service type</td>
+<td><code>ClusterIP</code></td>
+</tr>
+<tr class="even">
+<td><code>service.port</code></td>
+<td>Port exposed by the service</td>
+<td><code>8080</code></td>
+</tr>
+<tr class="odd">
+<td><code>service.sessionAffinity</code></td>
+<td>Session affinity (sticky)</td>
+<td><code>ClientIP</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="health-probes">Health probes</h3>
+<p>The probes are configured under <code>image.livenessProbe</code> /
+<code>image.readinessProbe</code> and
+<code>initContainers.startupProbe</code> / <code>.livenessProbe</code> /
+<code>.readinessProbe</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter (Tomcat)</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>httpGet.path</code></td>
+<td>HTTP check path</td>
+<td><code>/adminconsole/</code></td>
+</tr>
+<tr class="even">
+<td><code>httpGet.port</code></td>
+<td>Target port</td>
+<td><code>http</code> (8080)</td>
+</tr>
+<tr class="odd">
+<td><code>initialDelaySeconds</code></td>
+<td>Delay before the first check</td>
+<td><code>10</code></td>
+</tr>
+<tr class="even">
+<td><code>periodSeconds</code></td>
+<td>Interval between checks</td>
+<td><code>5</code></td>
+</tr>
+<tr class="odd">
+<td><code>failureThreshold</code></td>
+<td>Number of failures before restart</td>
+<td><code>20</code></td>
+</tr>
+</tbody>
+</table>
+<p>For the OpenDJ sidecar, a TCP <code>startupProbe</code> on port
+<code>1389</code> blocks the startup of the main container until LDAP is
+ready (<code>failureThreshold: 40</code> × <code>2s</code> = 80s
+max).</p>
+<hr />
+<h3 id="resources">Resources</h3>
+<p>Default resource configuration:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Container</th>
+<th>CPU request</th>
+<th>CPU limit</th>
+<th>Memory request</th>
+<th>Memory limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>digdash-tomcat</td>
+<td><code>400m</code></td>
+<td><code>2000m</code></td>
+<td><code>12Gi</code></td>
+<td><code>14Gi</code></td>
+</tr>
+<tr class="even">
+<td>digdash-opendj</td>
+<td><code>100m</code></td>
+<td><code>500m</code></td>
+<td><code>512Mi</code></td>
+<td><code>1Gi</code></td>
+</tr>
+<tr class="odd">
+<td>digdash-mariadb</td>
+<td><code>100m</code></td>
+<td><code>500m</code></td>
+<td><code>256Mi</code></td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The DigiDash JVM is configured to use 90–92% of the container memory
+(<code>-XX:MaxRAMPercentage=92</code>). Size the memory limit
+accordingly.</p>
+</blockquote>
+<hr />
+<h2 id="environment-variables">Environment variables</h2>
+<p>Configurable variables under <code>image.env</code> (excluding
+secrets, which are injected automatically):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DIGDASH_APPDATA</code></td>
+<td>Path to the AppData directory</td>
+<td><code>/opt/digdash/appdata/default/</code></td>
+</tr>
+<tr class="even">
+<td><code>DIGDASH_AUTH_TYPE</code></td>
+<td>Authentication type</td>
+<td><code>LDAP</code></td>
+</tr>
+<tr class="odd">
+<td><code>DIGDASH_DB</code></td>
+<td>PostgreSQL server DNS service name (CNPG mode)</td>
+<td><code>pg-digdash</code></td>
+</tr>
+<tr class="even">
+<td><code>RESULTCUBE_MAXSIZE</code></td>
+<td>Maximum result cache size (rows)</td>
+<td><code>1000000</code></td>
+</tr>
+<tr class="odd">
+<td><code>DIGDASH_HOST</code></td>
+<td>Public DigiDash hostname (OIDC / LLM agent)</td>
+<td><code>""</code></td>
+</tr>
+<tr class="even">
+<td><code>SSO_LOGOUT</code></td>
+<td>SSO logout URL (SAML2/OIDC)</td>
+<td><code>""</code></td>
+</tr>
+<tr class="odd">
+<td><code>LOGINFORM</code></td>
+<td>Display the local login form</td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>OPENAI_API_BASE_URL</code></td>
+<td>LLM API base URL</td>
+<td><code>""</code></td>
+</tr>
+<tr class="odd">
+<td><code>OIDC_CLIENID</code></td>
+<td>OIDC Client ID</td>
+<td><code>""</code></td>
+</tr>
+<tr class="even">
+<td><code>OIDC_ISSUER</code></td>
+<td>OIDC Issuer</td>
+<td><code>""</code></td>
+</tr>
+<tr class="odd">
+<td><code>OIDC_USERNAME_CLAIM</code></td>
+<td>JWT claim used as the username</td>
+<td><code>preferred_username</code></td>
+</tr>
+<tr class="even">
+<td><code>OIDC_ADDITIONAL_SCOPES</code></td>
+<td>Additional OIDC scopes</td>
+<td><code>email,profile</code></td>
+</tr>
+<tr class="odd">
+<td><code>CATALINA_OPTS</code></td>
+<td>Tomcat JVM options (memory, encoding, Arrow…)</td>
+<td>See <code>values.yaml</code></td>
+</tr>
+</tbody>
+</table>
+<p>The following variables are injected <strong>automatically</strong>
+from the Secret or computed by the chart — <strong>do not set them in
+<code>image.env</code></strong>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Source</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DIGDASH_ADMIN_PASS</code></td>
+<td><code>adminPassword</code></td>
+<td>DigiDash administrator password</td>
+</tr>
+<tr class="even">
+<td><code>DIGDASH_LDAP_PASS</code></td>
+<td><code>ldapPassword</code></td>
+<td>OpenDJ root password</td>
+</tr>
+<tr class="odd">
+<td><code>DIGDASH_LICENSE_KEY</code></td>
+<td><code>licenseKey</code></td>
+<td>DigiDash license key</td>
+</tr>
+<tr class="even">
+<td><code>SHARED_PASSWD</code></td>
+<td><code>sharedPassword</code></td>
+<td>SSO shared password</td>
+</tr>
+<tr class="odd">
+<td><code>OIDC_CLIENSECRET</code></td>
+<td><code>oidcClientSecret</code></td>
+<td>OIDC client secret</td>
+</tr>
+<tr class="even">
+<td><code>OVH_API_KEY</code></td>
+<td><code>ovhApiKey</code></td>
+<td>LLM/OpenAI API key</td>
+</tr>
+<tr class="odd">
+<td><code>DIGDASH_DB_HOST</code></td>
+<td>Chart</td>
+<td>Database host (<code>cnpg</code>/<code>mariadb</code>)</td>
+</tr>
+<tr class="even">
+<td><code>DIGDASH_DB_PORT</code></td>
+<td>Chart</td>
+<td>Database port (<code>cnpg</code>/<code>mariadb</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>DIGDASH_DB_NAME</code></td>
+<td>Chart</td>
+<td>Main database name (<code>mariadb</code> mode)</td>
+</tr>
+<tr class="even">
+<td><code>DIGDASH_DB_USER</code></td>
+<td>Chart</td>
+<td>Database user (<code>mariadb</code> mode)</td>
+</tr>
+<tr class="odd">
+<td><code>DIGDASH_DB_PASS</code></td>
+<td><code>dbPassword</code></td>
+<td>Database password</td>
+</tr>
+<tr class="even">
+<td><code>DIGDASH_DB_JDBC_BASE</code></td>
+<td>(computed)</td>
+<td>Base JDBC URL (without the database name)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opendj-environment-variables">OpenDJ environment variables</h3>
+<p>Configurable under <code>initContainers.env</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BASE_DN</code></td>
+<td>Directory root DN</td>
+<td><code>dc=digdash,dc=com</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>ROOT_PASSWORD</code> is automatically injected from the Secret
+(<code>ldapPassword</code>).</p>
+<hr />
+<h2 id="persistent-storage">Persistent storage</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>persistentVolumeClaims.create</code></td>
+<td>Enable PVC creation</td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>persistentVolumeClaims.appdata.size</code></td>
+<td>Size of the DigiDash AppData volume</td>
+<td><code>60Gi</code></td>
+</tr>
+<tr class="odd">
+<td><code>persistentVolumeClaims.appdata.accessModes</code></td>
+<td>AppData access mode</td>
+<td><code>ReadWriteOnce</code></td>
+</tr>
+<tr class="even">
+<td><code>persistentVolumeClaims.appdata.storageClassName</code></td>
+<td>AppData storage class</td>
+<td><code>""</code> (cluster default)</td>
+</tr>
+<tr class="odd">
+<td><code>persistentVolumeClaims.openldap.size</code></td>
+<td>Size of the OpenDJ data volume</td>
+<td><code>10Gi</code></td>
+</tr>
+<tr class="even">
+<td><code>persistentVolumeClaims.openldap.accessModes</code></td>
+<td>OpenDJ access mode</td>
+<td><code>ReadWriteOnce</code></td>
+</tr>
+<tr class="odd">
+<td><code>persistentVolumeClaims.openldap.storageClassName</code></td>
+<td>OpenDJ storage class</td>
+<td><code>""</code> (cluster default)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pvc-naming">PVC naming</h3>
+<p>PVCs are named using the pattern:
+<code>&lt;fullname&gt;-&lt;volume-name&gt;</code></p>
+<p>The <code>fullname</code> avoids duplication: if the release name
+already contains the chart name, it is used as-is.</p>
+<p>Examples:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Release name</th>
+<th>Fullname</th>
+<th>PVC appdata</th>
+<th>PVC openldap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>digdash</code></td>
+<td><code>digdash</code></td>
+<td><code>digdash-appdata</code></td>
+<td><code>digdash-openldap</code></td>
+</tr>
+<tr class="even">
+<td><code>my-app</code></td>
+<td><code>my-app-digdash</code></td>
+<td><code>my-app-digdash-appdata</code></td>
+<td><code>my-app-digdash-openldap</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="disabling-pvc-creation">Disabling PVC creation</h3>
+<p>If the PVCs already exist (migration or release re-creation):</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">persistentVolumeClaims</span><span class="kw">:</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">create</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div>
+<blockquote>
+<p>When <code>create: false</code>, the volumes must be provided
+manually through the <code>volumes</code> key.</p>
+</blockquote>
+<h3 id="additional-volumes">Additional volumes</h3>
+<p>To mount ConfigMaps, Secrets or <code>emptyDir</code> volumes:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> custom-config</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">configMap</span><span class="kw">:</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">name</span><span class="kw">:</span><span class="at"> digdash-custom-config</span></span></code></pre></div>
+<hr />
+<h2 id="database">Database</h2>
+<p>DigiDash uses a database for auditing, comments, and data entry. The
+type is controlled by <code>database.type</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cnpg</code></td>
+<td>PostgreSQL cluster managed by the CloudNativePG operator
+(default)</td>
+</tr>
+<tr class="even">
+<td><code>mariadb</code></td>
+<td>MariaDB deployed as a sidecar in the same pod</td>
+</tr>
+<tr class="odd">
+<td><code>none</code></td>
+<td>No database managed by the chart (external database or not
+required)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cnpg-mode-default-1">CNPG mode (default)</h3>
+<p>Requires the <a href="https://cloudnative-pg.io/">CloudNativePG</a>
+operator installed in the cluster.</p>
+<p>The chart creates:</p>
+<ul>
+<li>A bootstrap Secret <code>&lt;fullname&gt;-pg-credentials</code>
+(username + password for <code>initdb</code>)</li>
+<li>A CNPG <code>Cluster</code> <code>&lt;fullname&gt;-pg</code> with
+the databases <code>default_ddaudit</code>,
+<code>default_comment</code>, <code>default_ddentry</code></li>
+</ul>
+<p>The chart injects into Tomcat the CNPG host
+(<code>&lt;fullname&gt;-pg-rw</code>), the PostgreSQL port
+(<code>5432</code>), the <code>secret.dbPassword</code> password, and
+the base JDBC URL through <code>DIGDASH_DB_*</code>.</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">database</span><span class="kw">:</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;cnpg&quot;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cnpg</span><span class="kw">:</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">instances</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">primaryUpdateStrategy</span><span class="kw">:</span><span class="at"> unsupervised</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">database</span><span class="kw">:</span><span class="at"> digdash</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> digdash</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">storage</span><span class="kw">:</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">storageClassName</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">size</span><span class="kw">:</span><span class="at"> 10Gi</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pg_hba</span><span class="kw">:</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;host all all 0.0.0.0/0 md5&quot;</span></span></code></pre></div>
+<blockquote>
+<p>In production, restrict <code>pg_hba</code> to the pod CIDR and use
+<code>scram-sha-256</code> instead of <code>md5</code>.</p>
+</blockquote>
+<h3 id="none-mode-external-database">none mode (external database)</h3>
+<p>No database resource is created by the chart. Use this mode if the
+database is managed outside the chart (external PostgreSQL database,
+RDS, Azure Database, etc.).</p>
+<p>The <code>DIGDASH_DB_*</code> environment variables are
+<strong>not</strong> injected automatically — configure them manually in
+<code>image.env</code> if necessary:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">database</span><span class="kw">:</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;none&quot;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span><span class="kw">:</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">env</span><span class="kw">:</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> DIGDASH_DB</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">value</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;my-postgres-server.example.com&quot;</span></span></code></pre></div>
+<hr />
+<h3 id="mariadb-mode-sidecar-1">MariaDB mode (sidecar)</h3>
+<p>MariaDB is deployed as a sidecar in the same pod through
+<code>restartPolicy: Always</code>.</p>
+<p>The chart creates:</p>
+<ul>
+<li>A ConfigMap <code>&lt;fullname&gt;-mariadb-init</code> containing
+the bootstrap SQL script</li>
+<li>A PVC <code>&lt;fullname&gt;-mariadb</code> for the MariaDB
+data</li>
+</ul>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">database</span><span class="kw">:</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;mariadb&quot;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">mariadb</span><span class="kw">:</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">repository</span><span class="kw">:</span><span class="at"> mariadb</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tag</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;lts-ubi9&quot;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">3306</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">database</span><span class="kw">:</span><span class="at"> digdash</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">username</span><span class="kw">:</span><span class="at"> digdash</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">storage</span><span class="kw">:</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">size</span><span class="kw">:</span><span class="at"> 10Gi</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">storageClassName</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span></span></code></pre></div>
+<p>Databases created on first startup (in all configurations):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Database</th>
+<th>User</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>default_ddaudit</code></td>
+<td><code>default_user_ddaudit</code></td>
+<td>Audit log</td>
+</tr>
+<tr class="even">
+<td><code>default_comment</code></td>
+<td><code>default_user_comment</code></td>
+<td>Collaborative comments</td>
+</tr>
+<tr class="odd">
+<td><code>default_ddentry</code></td>
+<td><code>default_user_ddentry</code></td>
+<td>Data entry</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="service-exposure">Service exposure</h2>
+<h3 id="clusterip-default">ClusterIP (default)</h3>
+<p>Access through port-forward:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> port-forward svc/digdash 8080:8080 <span class="at">-n</span> digdash</span></code></pre></div>
+<p>Access on: http://localhost:8080/adminconsole/</p>
+<h3 id="httproute-gateway-api">HTTPRoute (Gateway API)</h3>
+<p>Requires a Gateway API installed in the cluster.</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">httpRoute</span><span class="kw">:</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">parentRefs</span><span class="kw">:</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> gateway</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sectionName</span><span class="kw">:</span><span class="at"> http</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">namespace</span><span class="kw">:</span><span class="at"> default</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">hostnames</span><span class="kw">:</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> digdash.example.com</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">rules</span><span class="kw">:</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">matches</span><span class="kw">:</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">path</span><span class="kw">:</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">type</span><span class="kw">:</span><span class="at"> PathPrefix</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">value</span><span class="kw">:</span><span class="at"> /</span></span></code></pre></div>
+<blockquote>
+<p>The default timeouts are <code>0s</code> (infinite). Set explicit
+values in production:</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">httpRoute</span><span class="kw">:</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">rules</span><span class="kw">:</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">timeouts</span><span class="kw">:</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">request</span><span class="kw">:</span><span class="at"> 60s</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">backendRequest</span><span class="kw">:</span><span class="at"> 60s</span></span></code></pre></div>
+</blockquote>
+<h3 id="ingress-classic-ingress-controller">Ingress (classic Ingress
+Controller)</h3>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ingress</span><span class="kw">:</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">className</span><span class="kw">:</span><span class="at"> nginx</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">annotations</span><span class="kw">:</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">nginx.ingress.kubernetes.io/proxy-body-size</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;64m&quot;</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">hosts</span><span class="kw">:</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">host</span><span class="kw">:</span><span class="at"> digdash.example.com</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">paths</span><span class="kw">:</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">pathType</span><span class="kw">:</span><span class="at"> Prefix</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tls</span><span class="kw">:</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">secretName</span><span class="kw">:</span><span class="at"> digdash-tls</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">hosts</span><span class="kw">:</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> digdash.example.com</span></span></code></pre></div>
+<hr />
+<h2 id="tls-certificate">TLS certificate</h2>
+<p>The chart can create a cert-manager <code>Certificate</code> resource
+(<code>cert-manager.io/v1</code>) if cert-manager is installed in the
+cluster.</p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">certificate</span><span class="kw">:</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">secretName</span><span class="kw">:</span><span class="at"> digdash-tls</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">issuerRef</span><span class="kw">:</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> letsencrypt-prod</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">kind</span><span class="kw">:</span><span class="at"> ClusterIssuer</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> cert-manager.io</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dnsNames</span><span class="kw">:</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> digdash.example.com</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">duration</span><span class="kw">:</span><span class="at"> 2160h</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">renewBefore</span><span class="kw">:</span><span class="at"> 360h</span></span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>certificate.enabled</code></td>
+<td>Create a <code>Certificate</code> resource</td>
+<td><code>false</code></td>
+</tr>
+<tr class="even">
+<td><code>certificate.secretName</code></td>
+<td>Name of the generated TLS Secret</td>
+<td><code>&lt;fullname&gt;-tls</code></td>
+</tr>
+<tr class="odd">
+<td><code>certificate.annotations</code></td>
+<td>Annotations of the <code>Certificate</code> resource</td>
+<td><code>{}</code></td>
+</tr>
+<tr class="even">
+<td><code>certificate.issuerRef</code></td>
+<td>cert-manager issuer/cluster issuer reference</td>
+<td>See <code>values.yaml</code></td>
+</tr>
+<tr class="odd">
+<td><code>certificate.dnsNames</code></td>
+<td>Certificate DNS names</td>
+<td><code>[]</code></td>
+</tr>
+<tr class="even">
+<td><code>certificate.duration</code></td>
+<td>Requested validity duration</td>
+<td>Not set</td>
+</tr>
+<tr class="odd">
+<td><code>certificate.renewBefore</code></td>
+<td>Renewal lead time before expiration</td>
+<td>Not set</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="autoscaling">Autoscaling</h2>
+<p>Autoscaling is disabled by default. DigiDash is a stateful
+application with a <code>ReadWriteOnce</code> PVC — <strong>do not
+enable the HPA</strong> without changing the volume access mode to
+<code>ReadWriteMany</code>.</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">autoscaling</span><span class="kw">:</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">minReplicas</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">maxReplicas</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">targetCPUUtilizationPercentage</span><span class="kw">:</span><span class="at"> </span><span class="dv">80</span></span></code></pre></div>
+<hr />
+<h2 id="license-management">License management</h2>
+<p>When the container starts, a <code>lifecycle.postStart</code> hook
+runs <code>/opt/digdash/scripts/poststart.sh</code> (ConfigMap
+<code>&lt;fullname&gt;-init-scripts</code>). This script initializes
+DigiDash through the REST API:</p>
+<ol type="1">
+<li><strong>API wait</strong>: active probe on
+<code>GET /ddenterpriseapi/api/v1/license</code> (max ~36s, 18 attempts
+× 2s)</li>
+<li><strong>License submission</strong>:
+<code>PUT /ddenterpriseapi/api/v1/license</code></li>
+<li><strong>Default role creation</strong>:
+<code>POST /ddenterpriseapi/api/v1/roles</code> → role
+<code>"Defaut"</code></li>
+<li><strong>Application admin user creation</strong>:
+<code>POST /ddenterpriseapi/api/v1/users</code> with all group
+rights</li>
+<li><strong>License assignment</strong>:
+<code>POST /ddenterpriseapi/api/v1/license/users</code></li>
+</ol>
+<p>Logs are available in the container file
+<code>/tmp/poststart.log</code>.</p>
+<blockquote>
+<p>This script only runs <strong>once</strong> at first startup. If it
+fails (API unavailable, invalid license, etc.), DigiDash remains started
+but uninitialized. Check the logs to diagnose.</p>
+</blockquote>
+<p>The license key is provided through the Secret
+(<code>licenseKey</code> field).</p>
+<hr />
+<h2 id="authentication">Authentication</h2>
+<p>The authentication type is controlled by the
+<code>DIGDASH_AUTH_TYPE</code> variable.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LDAP</code></td>
+<td>Internal LDAP directory (OpenDJ, default)</td>
+</tr>
+<tr class="even">
+<td><code>SAML2</code></td>
+<td>SAML 2.0 federation (e.g. Keycloak, ADFS)</td>
+</tr>
+<tr class="odd">
+<td><code>OIDC</code></td>
+<td>OpenID Connect</td>
+</tr>
+<tr class="even">
+<td><code>OPENIDCONNECT</code></td>
+<td>OpenID Connect (alias)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="internal-ldap-default">Internal LDAP (default)</h3>
+<p>The OpenDJ directory is embedded in the same pod. LDAP tree
+structure:</p>
+<pre><code>dc=digdash,dc=com
+└── ou=default
+    ├── ou=users
+    │   └── uid=admin          ← DigiDash application account
+    ├── ou=roles
+    ├── ou=acls
+    ├── ou=group_acls
+    ├── ou=documents
+    └── ou=applications</code></pre>
+<p>LDAP administration account:</p>
+<ul>
+<li>DN: <code>uid=adminldap,ou=default,dc=digdash,dc=com</code></li>
+<li>Password: value of <code>secret.ldapPassword</code></li>
+</ul>
+<p>OpenDJ password policy:</p>
+<ul>
+<li>Minimum length: 12 characters</li>
+<li>Complexity: lowercase + uppercase + digits + special characters</li>
+<li>History: last 7 passwords</li>
+<li>Lockout: 15 failed attempts, 5-minute duration</li>
+</ul>
+<hr />
+<h2 id="logs-and-diagnostics">Logs and diagnostics</h2>
+<h3 id="init-containers">Init containers</h3>
+<p>The init containers (<code>wait-for-postgres</code>,
+<code>fix-permissions</code>, <code>fix-permissions-mariadb</code>) emit
+timestamped logs on stdout. They can be accessed through:</p>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Init container wait-for-postgres (cnpg mode)</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> logs <span class="op">&lt;</span>pod<span class="op">&gt;</span> -c wait-for-postgres <span class="at">-n</span> digdash</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Init container fix-permissions (openldap)</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> logs <span class="op">&lt;</span>pod<span class="op">&gt;</span> -c fix-permissions <span class="at">-n</span> digdash</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Init container fix-permissions-mariadb (mariadb mode)</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> logs <span class="op">&lt;</span>pod<span class="op">&gt;</span> -c fix-permissions-mariadb <span class="at">-n</span> digdash</span></code></pre></div>
+<p>Log format:
+<code>[&lt;date&gt;] [INFO|WARN] &lt;message&gt;</code></p>
+<p>Example:</p>
+<pre><code>[Fri Apr 25 10:00:00 UTC 2025] [INFO] Waiting for PostgreSQL (digdash-pg-rw:5432)...
+[Fri Apr 25 10:00:03 UTC 2025] [INFO] PostgreSQL not available (attempt 1), retrying in 3s...
+[Fri Apr 25 10:00:06 UTC 2025] [INFO] PostgreSQL available after 2 attempt(s).</code></pre>
+<h3 id="poststart-script-digidash-initialization">postStart script
+(DigiDash initialization)</h3>
+<p>The <code>lifecycle.postStart</code> hook logs are written to
+<code>/tmp/poststart.log</code> inside the main container:</p>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> exec <span class="op">&lt;</span>pod<span class="op">&gt;</span> -n digdash <span class="at">--</span> cat /tmp/poststart.log</span></code></pre></div>
+<h3 id="sidecars">Sidecars</h3>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># LDAP sidecar logs</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> logs <span class="op">&lt;</span>pod<span class="op">&gt;</span> -c digdash-ldap <span class="at">-n</span> digdash</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># MariaDB sidecar logs (mariadb mode)</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> logs <span class="op">&lt;</span>pod<span class="op">&gt;</span> -c digdash-mariadb <span class="at">-n</span> digdash</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Tomcat main container logs</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> logs <span class="op">&lt;</span>pod<span class="op">&gt;</span> -c digdash <span class="at">-n</span> digdash</span></code></pre></div>
+<hr />
+<h2 id="docker-images">Docker images</h2>
+<h3 id="digdash-tomcat">digdash-tomcat</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base</td>
+<td><code>tomcat:10-jdk17-temurin</code></td>
+</tr>
+<tr class="even">
+<td>Registry</td>
+<td><code>registry.digdash.com/bi/digdash-tomcat</code></td>
+</tr>
+<tr class="odd">
+<td>Build script</td>
+<td><code>docker/digdash-tomcat/build.sh</code></td>
+</tr>
+<tr class="even">
+<td>Version</td>
+<td>Set by <code>DIGDASH_VERSION</code> in <code>.env</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Entry script (<code>entrypoint_tomcat.sh</code>) —
+initialization phases:</strong></p>
+<ol type="1">
+<li>Injection of environment variables into the configuration files
+(<code>envsubst</code>)</li>
+<li>Copy of the initial configuration to the AppData (if missing)</li>
+<li>Configuration of the ROOT landing page</li>
+<li>Creation of the required directories</li>
+<li>Cleanup based on <code>filestoremove.txt</code></li>
+<li>Copy of persistent files from <code>appdata/perm</code></li>
+<li>Configuration of the authentication mode (SAML2 / OIDC)</li>
+<li>Tomcat startup</li>
+</ol>
+<p><strong>Notable JVM parameters (CATALINA_OPTS):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-XX:MaxRAMPercentage=92</code></td>
+<td>Uses 92% of the container memory</td>
+</tr>
+<tr class="even">
+<td><code>-XX:+ExitOnOutOfMemoryError</code></td>
+<td>Restarts the pod on OOM</td>
+</tr>
+<tr class="odd">
+<td><code>-Djava.awt.headless=true</code></td>
+<td>Headless mode for PDF/image exports</td>
+</tr>
+<tr class="even">
+<td><code>-Dfile.encoding=UTF-8</code></td>
+<td>UTF-8 encoding</td>
+</tr>
+<tr class="odd">
+<td><code>PROP_MAX_CONCURRENT_TOTAL=5000</code></td>
+<td>Total outbound HTTP connections limit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tomcat (<code>server.xml</code>):</strong></p>
+<ul>
+<li>Port: <code>8080</code></li>
+<li>Max threads: <code>10,000</code></li>
+<li>Max connections: <code>30,000</code></li>
+<li>Max POST size: <code>60 MB</code></li>
+<li>HTTP compression enabled</li>
+<li><code>X-Forwarded-For</code> / <code>X-Forwarded-Proto</code>
+support (reverse proxy)</li>
+</ul>
+<h3 id="digdash-opendj">digdash-opendj</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base</td>
+<td><code>openidentityplatform/opendj</code></td>
+</tr>
+<tr class="even">
+<td>Registry</td>
+<td><code>registry.digdash.com/bi/digdash-opendj</code></td>
+</tr>
+<tr class="odd">
+<td>Build script</td>
+<td><code>docker/digdash-opendj/build.sh</code></td>
+</tr>
+<tr class="even">
+<td>Version</td>
+<td><code>5.0.4</code></td>
+</tr>
+</tbody>
+</table>
+<p>The LDAP bootstrap is loaded from
+<code>/opt/opendj/bootstrap/data/01-data.ldif</code>. The environment
+variables are injected through <code>envsubst</code> at startup.</p>
+<hr />
+<h2 id="kubernetes-resources-created">Kubernetes resources created</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Condition</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Deployment</code></td>
+<td>Always</td>
+<td>Main DigiDash pod</td>
+</tr>
+<tr class="even">
+<td><code>Service</code></td>
+<td>Always</td>
+<td>ClusterIP port 8080</td>
+</tr>
+<tr class="odd">
+<td><code>ServiceAccount</code></td>
+<td><code>serviceAccount.create: true</code></td>
+<td>Dedicated service account</td>
+</tr>
+<tr class="even">
+<td><code>Secret</code> (credentials)</td>
+<td><code>secret.create: true</code></td>
+<td>DigiDash passwords + license</td>
+</tr>
+<tr class="odd">
+<td><code>Secret</code> (registry)</td>
+<td><code>imageCredentials.create: true</code></td>
+<td>Docker-registry credentials</td>
+</tr>
+<tr class="even">
+<td><code>ConfigMap</code> (init-scripts)</td>
+<td>Always</td>
+<td>postStart initialization script</td>
+</tr>
+<tr class="odd">
+<td><code>PersistentVolumeClaim</code></td>
+<td><code>persistentVolumeClaims.create: true</code></td>
+<td>appdata and openldap PVCs</td>
+</tr>
+<tr class="even">
+<td><code>Ingress</code></td>
+<td><code>ingress.enabled: true</code></td>
+<td>Exposure through an Ingress Controller</td>
+</tr>
+<tr class="odd">
+<td><code>HTTPRoute</code></td>
+<td><code>httpRoute.enabled: true</code></td>
+<td>Exposure through the Gateway API</td>
+</tr>
+<tr class="even">
+<td><code>Certificate</code></td>
+<td><code>certificate.enabled: true</code></td>
+<td>cert-manager TLS certificate</td>
+</tr>
+<tr class="odd">
+<td><code>HorizontalPodAutoscaler</code></td>
+<td><code>autoscaling.enabled: true</code></td>
+<td>HPA autoscaling</td>
+</tr>
+<tr class="even">
+<td><code>Cluster</code> (CNPG)</td>
+<td><code>database.type: cnpg</code></td>
+<td>CloudNativePG PostgreSQL cluster</td>
+</tr>
+<tr class="odd">
+<td><code>Secret</code> (CNPG bootstrap)</td>
+<td><code>database.type: cnpg</code></td>
+<td>PostgreSQL bootstrap credentials</td>
+</tr>
+<tr class="even">
+<td><code>ConfigMap</code> (MariaDB init)</td>
+<td><code>database.type: mariadb</code></td>
+<td>MariaDB SQL initialization script</td>
+</tr>
+<tr class="odd">
+<td><code>PersistentVolumeClaim</code> (DB)</td>
+<td><code>database.type: mariadb</code></td>
+<td>MariaDB data volume</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="example-valuesyaml-for-production">Example
+<code>values.yaml</code> for production</h2>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">replicaCount</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span><span class="kw">:</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">repository</span><span class="kw">:</span><span class="at"> registry.digdash.com/bi/digdash-tomcat</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tag</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2025R2&quot;</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">pullPolicy</span><span class="kw">:</span><span class="at"> Always</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">env</span><span class="kw">:</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> DIGDASH_AUTH_TYPE</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">value</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;LDAP&quot;</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">resources</span><span class="kw">:</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">requests</span><span class="kw">:</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">cpu</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;6000m&quot;</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;40Gi&quot;</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">limits</span><span class="kw">:</span></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">cpu</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;10000m&quot;</span></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;50Gi&quot;</span></span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a><span class="fu">initContainers</span><span class="kw">:</span></span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">repository</span><span class="kw">:</span><span class="at"> registry.digdash.com/bi/digdash-opendj</span></span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tag</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2025R2&quot;</span></span>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">pullPolicy</span><span class="kw">:</span><span class="at"> IfNotPresent</span></span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">resources</span><span class="kw">:</span></span>
+<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">requests</span><span class="kw">:</span></span>
+<span id="cb33-24"><a href="#cb33-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">cpu</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;200m&quot;</span></span>
+<span id="cb33-25"><a href="#cb33-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;512Mi&quot;</span></span>
+<span id="cb33-26"><a href="#cb33-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">limits</span><span class="kw">:</span></span>
+<span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">cpu</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1000m&quot;</span></span>
+<span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1Gi&quot;</span></span>
+<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Use an existing Secret (do not put passwords here)</span></span>
+<span id="cb33-31"><a href="#cb33-31" aria-hidden="true" tabindex="-1"></a><span class="fu">secret</span><span class="kw">:</span></span>
+<span id="cb33-32"><a href="#cb33-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">create</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb33-33"><a href="#cb33-33" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">existingSecretName</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;digdash-credentials&quot;</span></span>
+<span id="cb33-34"><a href="#cb33-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-35"><a href="#cb33-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Use an existing registry Secret</span></span>
+<span id="cb33-36"><a href="#cb33-36" aria-hidden="true" tabindex="-1"></a><span class="fu">imageCredentials</span><span class="kw">:</span></span>
+<span id="cb33-37"><a href="#cb33-37" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">create</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb33-38"><a href="#cb33-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-39"><a href="#cb33-39" aria-hidden="true" tabindex="-1"></a><span class="fu">imagePullSecrets</span><span class="kw">:</span></span>
+<span id="cb33-40"><a href="#cb33-40" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> digdash-registry-secret</span></span>
+<span id="cb33-41"><a href="#cb33-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-42"><a href="#cb33-42" aria-hidden="true" tabindex="-1"></a><span class="fu">database</span><span class="kw">:</span></span>
+<span id="cb33-43"><a href="#cb33-43" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;cnpg&quot;</span></span>
+<span id="cb33-44"><a href="#cb33-44" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cnpg</span><span class="kw">:</span></span>
+<span id="cb33-45"><a href="#cb33-45" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">instances</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="cb33-46"><a href="#cb33-46" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">storage</span><span class="kw">:</span></span>
+<span id="cb33-47"><a href="#cb33-47" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">storageClassName</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;fast-ssd&quot;</span></span>
+<span id="cb33-48"><a href="#cb33-48" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">size</span><span class="kw">:</span><span class="at"> 60Gi</span></span>
+<span id="cb33-49"><a href="#cb33-49" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pg_hba</span><span class="kw">:</span></span>
+<span id="cb33-50"><a href="#cb33-50" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;host all all 10.0.0.0/8 scram-sha-256&quot;</span></span>
+<span id="cb33-51"><a href="#cb33-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-52"><a href="#cb33-52" aria-hidden="true" tabindex="-1"></a><span class="fu">persistentVolumeClaims</span><span class="kw">:</span></span>
+<span id="cb33-53"><a href="#cb33-53" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">create</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb33-54"><a href="#cb33-54" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">appdata</span><span class="kw">:</span></span>
+<span id="cb33-55"><a href="#cb33-55" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">accessModes</span><span class="kw">:</span></span>
+<span id="cb33-56"><a href="#cb33-56" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ReadWriteOnce</span></span>
+<span id="cb33-57"><a href="#cb33-57" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">size</span><span class="kw">:</span><span class="at"> 60Gi</span></span>
+<span id="cb33-58"><a href="#cb33-58" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">storageClassName</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;fast-ssd&quot;</span></span>
+<span id="cb33-59"><a href="#cb33-59" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">openldap</span><span class="kw">:</span></span>
+<span id="cb33-60"><a href="#cb33-60" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">accessModes</span><span class="kw">:</span></span>
+<span id="cb33-61"><a href="#cb33-61" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ReadWriteOnce</span></span>
+<span id="cb33-62"><a href="#cb33-62" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">size</span><span class="kw">:</span><span class="at"> 20Gi</span></span>
+<span id="cb33-63"><a href="#cb33-63" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">storageClassName</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;fast-ssd&quot;</span></span>
+<span id="cb33-64"><a href="#cb33-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-65"><a href="#cb33-65" aria-hidden="true" tabindex="-1"></a><span class="fu">httpRoute</span><span class="kw">:</span></span>
+<span id="cb33-66"><a href="#cb33-66" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb33-67"><a href="#cb33-67" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">parentRefs</span><span class="kw">:</span></span>
+<span id="cb33-68"><a href="#cb33-68" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> gateway</span></span>
+<span id="cb33-69"><a href="#cb33-69" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sectionName</span><span class="kw">:</span><span class="at"> https</span></span>
+<span id="cb33-70"><a href="#cb33-70" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">hostnames</span><span class="kw">:</span></span>
+<span id="cb33-71"><a href="#cb33-71" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> digdash.example.com</span></span>
+<span id="cb33-72"><a href="#cb33-72" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">rules</span><span class="kw">:</span></span>
+<span id="cb33-73"><a href="#cb33-73" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">matches</span><span class="kw">:</span></span>
+<span id="cb33-74"><a href="#cb33-74" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">path</span><span class="kw">:</span></span>
+<span id="cb33-75"><a href="#cb33-75" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">type</span><span class="kw">:</span><span class="at"> PathPrefix</span></span>
+<span id="cb33-76"><a href="#cb33-76" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">value</span><span class="kw">:</span><span class="at"> /</span></span></code></pre></div>
+</body>
+</html>
