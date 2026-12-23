@@ -3361,10 +3361,16 @@ construite sur l'origine de la requête.</p>
 <p>Le serveur MCP de l'agent DigDash
 (<code>https://&lt;hôte&gt;/digdash_agent/mcp</code>) est appelé par des
 clients sans session (plateforme IA, assistants), avec une clé d'API
-DigDash dans l'en-tête <code>X-API-KEY</code> ou
-<code>Authorization: Bearer</code>. Depuis la 1.16.0, les valves SAML2
-et OIDC laissent passer ce chemin : l'agent vérifie lui-même la clé et
-répond <code>401</code> sans clé ou avec une clé refusée.</p>
+DigDash dans l'en-tête <code>X-API-KEY</code>. Une clé d'API envoyée
+dans <code>Authorization: Bearer</code> est refusée (<code>401</code>).
+Depuis la 1.16.0, les valves SAML2 et OIDC laissent passer ce chemin :
+l'agent vérifie lui-même la clé et répond <code>401</code> sans clé ou
+avec une clé refusée.</p>
+<p>La clé doit porter le droit <code>agent</code>, et les droits sur les
+données que les outils consultent : avec le seul droit
+<code>agent</code>, la liste des outils s'affiche, mais un outil comme
+<code>ListRoles</code> répond
+<code>The token has no permissions for this scope.</code></p>
 <p><code>image.env.SSO_EXCLUDED_PATHS</code> porte la liste des chemins
 exclus du SSO, sous forme d'expressions régulières séparées par des
 virgules. Elle s'ajoute à l'exclusion intégrée des valves

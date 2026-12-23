@@ -680,6 +680,12 @@ depuis la 1.16.0,
 </tr>
 </tbody>
 </table>
+<p>L'agent appelle DigDash sur <code>https://${DIGDASH_HOST}</code>
+(valeur reprise telle quelle si elle commence par <code>http://</code>
+ou <code>https://</code>), ou sur <code>http://localhost:8080</code> si
+<code>DIGDASH_HOST</code> est vide
+(<code>agent.digdashserver.baseurl</code>, modifiable par
+<code>DIGDASH_PROPERTIES</code>).</p>
 <p><strong>E-mail géré par le Control Panel</strong>
 (<code>apply-mail-settings.sh</code>, depuis la 1.15.0)</p>
 <table>

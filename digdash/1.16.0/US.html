@@ -3302,10 +3302,15 @@ built on the request origin.</p>
 <p>The DigDash agent's MCP server
 (<code>https://&lt;host&gt;/digdash_agent/mcp</code>) is called by
 clients without a session (AI platform, assistants), with a DigDash API
-key in the <code>X-API-KEY</code> or <code>Authorization: Bearer</code>
-header. Since 1.16.0, the SAML2 and OIDC valves let this path through:
-the agent checks the key itself and answers <code>401</code> without a
-key or with a rejected one.</p>
+key in the <code>X-API-KEY</code> header. An API key sent in
+<code>Authorization: Bearer</code> is rejected (<code>401</code>). Since
+1.16.0, the SAML2 and OIDC valves let this path through: the agent
+checks the key itself and answers <code>401</code> without a key or with
+a rejected one.</p>
+<p>The key needs the <code>agent</code> permission, plus permissions on
+the data the tools read: with <code>agent</code> alone, the tool list is
+returned, but a tool such as <code>ListRoles</code> answers
+<code>The token has no permissions for this scope.</code></p>
 <p><code>image.env.SSO_EXCLUDED_PATHS</code> holds the list of paths
 excluded from SSO, as comma-separated regular expressions. It adds to
 the valves' built-in exclusion
